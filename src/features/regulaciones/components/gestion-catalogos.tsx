@@ -3,6 +3,7 @@
 import {
   ArrowLeft,
   CheckCircle2,
+  Edit2,
   Layers,
   Package,
   Plus,
@@ -34,6 +35,7 @@ import type {
   TipoCatalogoRegulacion,
 } from "../repositories/catalogos-repository";
 import { CrearCatalogoDialog } from "./crear-catalogo-dialog";
+import { EditarCatalogoDialog } from "./editar-catalogo-dialog";
 
 interface GestionCatalogosProps {
   initialCatalogos: {
@@ -48,6 +50,10 @@ export function GestionCatalogos({ initialCatalogos }: GestionCatalogosProps) {
   const [activeTab, setActiveTab] =
     useState<TipoCatalogoRegulacion>("sustrato");
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState<{
+    tipo: TipoCatalogoRegulacion;
+    item: ItemCatalogoGeneral;
+  } | null>(null);
   const [isPending, startTransition] = useTransition();
 
   const handleToggleActivo = (
@@ -146,19 +152,30 @@ export function GestionCatalogos({ initialCatalogos }: GestionCatalogosProps) {
                   />
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    disabled={isPending || item._count.regulaciones > 0}
-                    onClick={() => handleEliminar(tipo, item)}
-                    title={
-                      item._count.regulaciones > 0
-                        ? "No se puede eliminar: en uso por regulaciones"
-                        : "Eliminar"
-                    }
-                  >
-                    <Trash2 className="size-4 text-destructive opacity-70 hover:opacity-100" />
-                  </Button>
+                  <div className="flex items-center justify-end gap-1">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      disabled={isPending}
+                      onClick={() => setEditingItem({ tipo, item })}
+                      title="Editar información"
+                    >
+                      <Edit2 className="size-4 text-muted-foreground hover:text-foreground" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      disabled={isPending || item._count.regulaciones > 0}
+                      onClick={() => handleEliminar(tipo, item)}
+                      title={
+                        item._count.regulaciones > 0
+                          ? "No se puede eliminar: en uso por regulaciones"
+                          : "Eliminar"
+                      }
+                    >
+                      <Trash2 className="size-4 text-destructive opacity-70 hover:opacity-100" />
+                    </Button>
+                  </div>
                 </TableCell>
               </TableRow>
             ))
@@ -239,6 +256,14 @@ export function GestionCatalogos({ initialCatalogos }: GestionCatalogosProps) {
         open={isCreateOpen}
         onOpenChange={setIsCreateOpen}
         tipo={activeTab}
+        onSuccess={() => router.refresh()}
+      />
+
+      <EditarCatalogoDialog
+        open={Boolean(editingItem)}
+        onOpenChange={(open) => !open && setEditingItem(null)}
+        tipo={editingItem?.tipo || activeTab}
+        item={editingItem?.item || null}
         onSuccess={() => router.refresh()}
       />
     </div>

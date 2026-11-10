@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { AdminNavigation } from "@/components/admin/admin-navigation";
 import { obtenerUsuarioAutenticado } from "@/features/usuarios/queries/obtener-usuario-autenticado";
+import "flag-icons/css/flag-icons.min.css";
 
 export default async function AdministracionLayout({
   children,

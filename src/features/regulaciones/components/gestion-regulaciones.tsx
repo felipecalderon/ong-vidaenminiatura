@@ -26,6 +26,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { toCountryCode } from "@/lib/utils";
 import { actualizarEstadoPerfilAction } from "../actions/actualizar-estado-perfil-action";
 import type { EstadoRegulatorio } from "../types";
 import { CrearPaisDialog } from "./crear-pais-dialog";
@@ -284,7 +285,9 @@ export function GestionRegulaciones({
                         role="img"
                         aria-label={item.nombre}
                       >
-                        {item.bandera}
+                        <span
+                          className={`fi fi-${toCountryCode(item.bandera)}`}
+                        />
                       </span>
                       <div>
                         <div className="font-semibold text-foreground">

@@ -50,12 +50,12 @@ import {
 import type {
   EstadoAprobacionProducto,
   EstadoRegulatorio,
-  PerfilPaisEdicion,
   PermisoSustrato,
 } from "../types";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 interface EditarPerfilTabsProps {
-  perfil: PerfilPaisEdicion;
+  perfil: any; // Perfil completo traído de Prisma
 }
 
 export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
@@ -499,7 +499,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
                     No hay autoridades registradas para este país.
                   </p>
                 ) : (
-                  perfil.autoridades?.map((auth) => (
+                  perfil.autoridades?.map((auth: any) => (
                     <div
                       key={auth.id}
                       className="flex items-center justify-between rounded-lg border border-outline-variant p-3"
@@ -550,7 +550,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {perfil.regulaciones_sustratos?.map((reg) => (
+                {perfil.regulaciones_sustratos?.map((reg: any) => (
                   <div
                     key={reg.id}
                     className="rounded-lg border border-outline-variant p-4 space-y-3"
@@ -561,10 +561,10 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
                           {reg.descripcion_original}
                         </div>
                         <div className="mt-1.5 flex flex-wrap gap-1">
-                          {reg.categorias_sustrato?.map((cat) => (
+                          {reg.categorias_sustrato?.map((cat: any) => (
                             <Badge
                               key={cat.tipo_sustrato.id}
-                              variant="default"
+                              variant="secondary"
                               className="text-xs"
                             >
                               {cat.tipo_sustrato.nombre}
@@ -573,7 +573,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 rounded-md px-2">
+                      <div className="flex items-center gap-2">
                         <span className="text-xs text-muted-foreground font-medium">
                           Permiso:
                         </span>
@@ -587,7 +587,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
                             )
                           }
                         >
-                          <SelectTrigger className="w-32 bg-primary/20 text-xs font-semibold">
+                          <SelectTrigger className="w-32 h-8 text-xs font-semibold">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -625,7 +625,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {perfil.regulaciones_productos?.map((reg) => (
+                {perfil.regulaciones_productos?.map((reg: any) => (
                   <div
                     key={reg.id}
                     className="rounded-lg border border-outline-variant p-4 space-y-3"
@@ -636,7 +636,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
                           {reg.tipo_producto.nombre}
                         </div>
                         <div className="mt-1.5 flex flex-wrap gap-1">
-                          {reg.especies_destino?.map((esp) => (
+                          {reg.especies_destino?.map((esp: any) => (
                             <Badge
                               key={esp.especie_destino.id}
                               variant="outline"
@@ -662,7 +662,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
                             )
                           }
                         >
-                          <SelectTrigger className="w-32 bg-primary/20 h-8 text-xs font-semibold">
+                          <SelectTrigger className="w-32 h-8 text-xs font-semibold">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -721,7 +721,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {perfil.pasos_cumplimiento?.map((paso) => (
+                {perfil.pasos_cumplimiento?.map((paso: any) => (
                   <div
                     key={paso.id}
                     className="flex items-start justify-between rounded-lg border border-outline-variant p-3"
@@ -751,68 +751,62 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
             </CardContent>
           </Card>
 
-          {perfil.empresas_referencia.length > 0 && (
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="text-lg">
-                  Empresas de Referencia
-                </CardTitle>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setModalEmpresaOpen(true)}
-                  className="flex items-center gap-1.5"
-                >
-                  <Plus className="size-4" />
-                  Añadir Empresa
-                </Button>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {perfil.empresas_referencia?.map((emp) => (
-                    <div
-                      key={emp.id}
-                      className="flex items-start justify-between rounded-lg border border-outline-variant p-3"
-                    >
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-foreground">
-                            {emp.nombre}
-                          </span>
-                          <Badge variant="outline" className="text-xs">
-                            {emp.ubicacion}
-                          </Badge>
-                        </div>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          {emp.modelo}
-                        </p>
-                        {emp.url && (
-                          <a
-                            href={emp.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs text-primary underline mt-1.5 inline-block"
-                          >
-                            {emp.url}
-                          </a>
-                        )}
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-lg">Empresas de Referencia</CardTitle>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setModalEmpresaOpen(true)}
+                className="flex items-center gap-1.5"
+              >
+                <Plus className="size-4" />
+                Añadir Empresa
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {perfil.empresas_referencia?.map((emp: any) => (
+                  <div
+                    key={emp.id}
+                    className="flex items-start justify-between rounded-lg border border-outline-variant p-3"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold text-foreground">
+                          {emp.nombre}
+                        </span>
+                        <Badge variant="outline" className="text-xs">
+                          {emp.ubicacion}
+                        </Badge>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() =>
-                          handleEliminarEmpresa(emp.id, emp.nombre)
-                        }
-                        disabled={isPending}
-                      >
-                        <Trash2 className="size-4 text-destructive opacity-70 hover:opacity-100" />
-                      </Button>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {emp.modelo}
+                      </p>
+                      {emp.url && (
+                        <a
+                          href={emp.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-primary underline mt-1.5 inline-block"
+                        >
+                          {emp.url}
+                        </a>
+                      )}
                     </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          )}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleEliminarEmpresa(emp.id, emp.nombre)}
+                      disabled={isPending}
+                    >
+                      <Trash2 className="size-4 text-destructive opacity-70 hover:opacity-100" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
       </Tabs>
 
