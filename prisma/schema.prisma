@@ -281,3 +281,225 @@ model invitacion {
   @@index([expira_at])
   @@index([creada_por_id])
 }
+
+enum EstadoRegulatorio {
+  ESTABLECIDO
+  PARCIAL
+  EN_DESARROLLO
+  INDEFINIDO
+}
+
+enum PermisoSustrato {
+  SI
+  CONDICIONAL
+  NO
+  EN_REVISION
+}
+
+enum EstadoAprobacionProducto {
+  APROBADO
+  PENDIENTE
+  CONDICIONAL
+}
+
+model perfilPais {
+  id                         String             @id @default(uuid()) @db.Uuid
+  slug                       String             @unique
+  nombre                     String
+  bandera                    String
+  region                     String
+  estado                     EstadoRegulatorio  @default(INDEFINIDO)
+  meta_titulo                String
+  meta_descripcion           String
+  h1                         String
+  intro                      String             @db.Text
+  resumen_regulatorio        String             @db.Text
+  realidad_industrial        String             @db.Text
+  fecha_actualizacion_fuente String?
+  fecha_creacion             DateTime           @default(now())
+  fecha_actualizacion        DateTime           @updatedAt
+
+  autoridades                autoridadRegulatoria[]
+  pasos_cumplimiento         pasoCumplimiento[]
+  empresas_referencia        empresaReferente[]
+  recursos                   recursoNormativo[]
+  regulaciones_sustratos     regulacionSustratoPais[]
+  regulaciones_productos     regulacionProductoPais[]
+  paises_relacionados        paisRelacionado[]      @relation("PaisOrigen")
+  relacionado_con            paisRelacionado[]      @relation("PaisDestino")
+
+  @@index([region])
+  @@index([estado])
+}
+
+model paisRelacionado {
+  id               String     @id @default(uuid()) @db.Uuid
+  pais_origen_id   String     @db.Uuid
+  pais_destino_id  String     @db.Uuid
+
+  pais_origen      perfilPais @relation("PaisOrigen", fields: [pais_origen_id], references: [id], onDelete: Cascade)
+  pais_destino     perfilPais @relation("PaisDestino", fields: [pais_destino_id], references: [id], onDelete: Cascade)
+
+  @@unique([pais_origen_id, pais_destino_id])
+  @@index([pais_origen_id])
+  @@index([pais_destino_id])
+}
+
+model tipoProductoBsf {
+  id                  String                   @id @default(uuid()) @db.Uuid
+  slug                String                   @unique
+  nombre              String                   @unique
+  descripcion         String?
+  activo              Boolean                  @default(true)
+  fecha_creacion      DateTime                 @default(now())
+  fecha_actualizacion DateTime                 @updatedAt
+
+  regulaciones        regulacionProductoPais[]
+
+  @@index([slug])
+}
+
+model especieDestino {
+  id                     String                     @id @default(uuid()) @db.Uuid
+  slug                   String                     @unique
+  nombre                 String                     @unique
+  descripcion            String?
+  activo                 Boolean                    @default(true)
+  fecha_creacion         DateTime                   @default(now())
+  fecha_actualizacion    DateTime                   @updatedAt
+
+  regulaciones_productos regulacionProductoEspecie[]
+
+  @@index([slug])
+}
+
+model tipoSustrato {
+  id                  String                       @id @default(uuid()) @db.Uuid
+  slug                String                       @unique
+  nombre              String                       @unique
+  descripcion         String?
+  activo              Boolean                      @default(true)
+  fecha_creacion      DateTime                     @default(now())
+  fecha_actualizacion DateTime                     @updatedAt
+
+  regulaciones        regulacionSustratoCategoria[]
+
+  @@index([slug])
+}
+
+model regulacionProductoPais {
+  id                  String                     @id @default(uuid()) @db.Uuid
+  perfil_pais_id      String                     @db.Uuid
+  tipo_producto_id    String                     @db.Uuid
+  estado              EstadoAprobacionProducto   @default(PENDIENTE)
+  notas               String?                    @db.Text
+  fecha_creacion      DateTime                   @default(now())
+  fecha_actualizacion DateTime                   @updatedAt
+
+  perfil_pais         perfilPais                 @relation(fields: [perfil_pais_id], references: [id], onDelete: Cascade)
+  tipo_producto       tipoProductoBsf            @relation(fields: [tipo_producto_id], references: [id], onDelete: Restrict)
+  especies_destino    regulacionProductoEspecie[]
+
+  @@index([perfil_pais_id])
+  @@index([tipo_producto_id])
+  @@index([estado])
+}
+
+model regulacionProductoEspecie {
+  id                     String                 @id @default(uuid()) @db.Uuid
+  regulacion_producto_id String                 @db.Uuid
+  especie_destino_id     String                 @db.Uuid
+
+  regulacion_producto    regulacionProductoPais @relation(fields: [regulacion_producto_id], references: [id], onDelete: Cascade)
+  especie_destino        especieDestino         @relation(fields: [especie_destino_id], references: [id], onDelete: Restrict)
+
+  @@unique([regulacion_producto_id, especie_destino_id])
+  @@index([regulacion_producto_id])
+  @@index([especie_destino_id])
+}
+
+model regulacionSustratoPais {
+  id                   String                        @id @default(uuid()) @db.Uuid
+  perfil_pais_id       String                        @db.Uuid
+  permiso              PermisoSustrato               @default(NO)
+  descripcion_original String?                       @db.Text
+  notas                String?                       @db.Text
+  fecha_creacion       DateTime                      @default(now())
+  fecha_actualizacion  DateTime                      @updatedAt
+
+  perfil_pais          perfilPais                    @relation(fields: [perfil_pais_id], references: [id], onDelete: Cascade)
+  categorias_sustrato  regulacionSustratoCategoria[]
+
+  @@index([perfil_pais_id])
+  @@index([permiso])
+}
+
+model regulacionSustratoCategoria {
+  id                     String                 @id @default(uuid()) @db.Uuid
+  regulacion_sustrato_id String                 @db.Uuid
+  tipo_sustrato_id       String                 @db.Uuid
+
+  regulacion_sustrato    regulacionSustratoPais @relation(fields: [regulacion_sustrato_id], references: [id], onDelete: Cascade)
+  tipo_sustrato          tipoSustrato           @relation(fields: [tipo_sustrato_id], references: [id], onDelete: Restrict)
+
+  @@unique([regulacion_sustrato_id, tipo_sustrato_id])
+  @@index([regulacion_sustrato_id])
+  @@index([tipo_sustrato_id])
+}
+
+model autoridadRegulatoria {
+  id                  String     @id @default(uuid()) @db.Uuid
+  perfil_pais_id      String     @db.Uuid
+  nombre              String
+  rol                 String
+  url                 String?
+  orden               Int        @default(0)
+  fecha_creacion      DateTime   @default(now())
+  fecha_actualizacion DateTime   @updatedAt
+
+  perfil_pais         perfilPais @relation(fields: [perfil_pais_id], references: [id], onDelete: Cascade)
+
+  @@index([perfil_pais_id])
+}
+
+model pasoCumplimiento {
+  id                  String     @id @default(uuid()) @db.Uuid
+  perfil_pais_id      String     @db.Uuid
+  orden               Int        @default(0)
+  paso                String
+  detalle             String     @db.Text
+  fecha_creacion      DateTime   @default(now())
+  fecha_actualizacion DateTime   @updatedAt
+
+  perfil_pais         perfilPais @relation(fields: [perfil_pais_id], references: [id], onDelete: Cascade)
+
+  @@index([perfil_pais_id, orden])
+}
+
+model empresaReferente {
+  id                  String     @id @default(uuid()) @db.Uuid
+  perfil_pais_id      String     @db.Uuid
+  nombre              String
+  ubicacion           String
+  modelo              String     @db.Text
+  url                 String?
+  fecha_creacion      DateTime   @default(now())
+  fecha_actualizacion DateTime   @updatedAt
+
+  perfil_pais         perfilPais @relation(fields: [perfil_pais_id], references: [id], onDelete: Cascade)
+
+  @@index([perfil_pais_id])
+}
+
+model recursoNormativo {
+  id                  String     @id @default(uuid()) @db.Uuid
+  perfil_pais_id      String     @db.Uuid
+  titulo              String
+  url                 String
+  fecha_creacion      DateTime   @default(now())
+  fecha_actualizacion DateTime   @updatedAt
+
+  perfil_pais         perfilPais @relation(fields: [perfil_pais_id], references: [id], onDelete: Cascade)
+
+  @@index([perfil_pais_id])
+}
