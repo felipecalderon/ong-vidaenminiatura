@@ -7,9 +7,9 @@ import { FiltrosAtlas } from "./filtros-atlas";
 import { Bandera } from "@/components/compartido/bandera";
 
 const recorrido = [
-  ["País", "El marco regulatorio"],
+  ["Cada País", "Su propio marco regulatorio"],
   ["Material", "Con qué se alimentan las larvas"],
-  ["Producto y especie", "Qué se obtiene y para qué animales"],
+  ["Producto y especie", "Qué se obtiene con qué fines"],
 ];
 
 export function ExploradorAtlas({
@@ -23,22 +23,22 @@ export function ExploradorAtlas({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
-      {/* THESIS: follow an actual regulatory relationship, never a dashboard grid.
-          OWN-WORLD: field-guide typography on tonal surfaces with ultraviolet links.
-          STORY: choose a country, understand a rule, then follow the same topic elsewhere.
-          FIRST VIEWPORT: editorial title, three-part reading key, then working search.
-          FORM: country-first index with an article-like detail, as approved. */}
       <header className="rounded-2xl border border-outline-variant bg-surface px-5 py-7 sm:px-9 sm:py-10">
         <p className="text-xs font-bold uppercase tracking-widest text-primary">
-          Atlas de Más Insectos
+          Atlas regulatorio de Más Insectos
         </p>
         <h1 className="mt-3 max-w-4xl text-balance text-4xl font-black leading-none tracking-tight sm:text-6xl">
-          ¿Cómo se regula la mosca soldado negra?
+          ¿Cómo se regula la producción de proteína de insecto a nivel mundial?
         </h1>
         <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
-          Explora cómo distintos países regulan la producción con larvas de
-          mosca soldado negra (BSF), desde su alimentación hasta el uso de los
-          productos obtenidos.
+          Explora cómo distintos países regulan la producción proteica con
+          larvas de mosca (mosca soldado negro - BSF), desde su alimentación
+          hasta el uso de los productos obtenidos.
+        </p>
+        <p className="text-primary max-w-2xl italic mt-4">
+          Importante: Esta guía es únicamente un punto de partida. Nada en esta
+          página constituye asesoramiento legal. Consulte siempre a
+          especialistas.
         </p>
         <ol
           aria-label="Claves para leer el atlas"
@@ -85,8 +85,8 @@ export function ExploradorAtlas({
           <>
             <p className="mt-1 text-sm text-muted-foreground">
               {resultados.length === 1
-                ? "1 ficha encontrada"
-                : `${resultados.length} fichas encontradas`}
+                ? "1 país encontrado"
+                : `${resultados.length} países encontrados`}
             </p>
             <ul className="mt-5 grid gap-3 md:grid-cols-2">
               {resultados.map((perfil) => (
@@ -161,6 +161,13 @@ export function ExploradorAtlas({
             )}
           </div>
         )}
+      </section>
+      <section className="mt-10">
+        <p className="text-right text-primary underline italic">
+          <Link href="https://flybox.bio/" target="_blank">
+            Fuente: Flybox
+          </Link>
+        </p>
       </section>
     </div>
   );
