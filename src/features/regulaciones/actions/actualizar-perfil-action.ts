@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { obtenerUsuarioAutenticado } from "@/features/usuarios/queries/obtener-usuario-autenticado";
 import type { DatosActualizarPerfilPais } from "../repositories/actualizar-perfil-pais";
 import { editarPerfilPaisService } from "../services/editar-perfil-pais-service";
+import { revalidarAtlasPublico } from "./revalidar-atlas-publico";
 
 export async function actualizarPerfilAction(
   id: string,
@@ -20,6 +21,7 @@ export async function actualizarPerfilAction(
     await editarPerfilPaisService(id, datos, usuario.id);
     revalidatePath("/administracion/regulaciones");
     revalidatePath(`/administracion/regulaciones/${slug}`);
+    revalidarAtlasPublico();
     return { success: true };
   } catch (error) {
     const errorMsg =

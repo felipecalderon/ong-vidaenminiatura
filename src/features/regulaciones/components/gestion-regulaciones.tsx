@@ -26,10 +26,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { toCountryCode } from "@/lib/utils";
 import { actualizarEstadoPerfilAction } from "../actions/actualizar-estado-perfil-action";
 import type { EstadoRegulatorio } from "../types";
 import { CrearPaisDialog } from "./crear-pais-dialog";
+import { Bandera } from "@/components/compartido/bandera";
 
 export interface ItemPerfilGestion {
   id: string;
@@ -285,9 +285,7 @@ export function GestionRegulaciones({
                         role="img"
                         aria-label={item.nombre}
                       >
-                        <span
-                          className={`fi fi-${toCountryCode(item.bandera)}`}
-                        />
+                        <Bandera bandera={item.bandera} />
                       </span>
                       <div>
                         <div className="font-semibold text-foreground">

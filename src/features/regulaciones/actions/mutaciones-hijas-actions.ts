@@ -13,6 +13,7 @@ import {
   eliminarPasoCumplimiento,
 } from "../repositories/mutaciones-hijas-repository";
 import type { EstadoAprobacionProducto, PermisoSustrato } from "../types";
+import { revalidarAtlasPublico } from "./revalidar-atlas-publico";
 
 export async function actualizarPermisoSustratoAction(
   id: string,
@@ -28,6 +29,7 @@ export async function actualizarPermisoSustratoAction(
   try {
     await actualizarPermisoSustrato(id, permiso, notas);
     revalidatePath(`/administracion/regulaciones/${slugPais}`);
+    revalidarAtlasPublico();
     return { success: true };
   } catch (error) {
     const errorMsg =
@@ -50,6 +52,7 @@ export async function actualizarEstadoProductoAction(
   try {
     await actualizarEstadoProducto(id, estado, notas);
     revalidatePath(`/administracion/regulaciones/${slugPais}`);
+    revalidarAtlasPublico();
     return { success: true };
   } catch (error) {
     const errorMsg =
@@ -71,6 +74,7 @@ export async function agregarAutoridadAction(
   try {
     await agregarAutoridad(perfilPaisId, datos);
     revalidatePath(`/administracion/regulaciones/${slugPais}`);
+    revalidarAtlasPublico();
     return { success: true };
   } catch (error) {
     const errorMsg =
@@ -91,6 +95,7 @@ export async function eliminarAutoridadAction(
   try {
     await eliminarAutoridad(id);
     revalidatePath(`/administracion/regulaciones/${slugPais}`);
+    revalidarAtlasPublico();
     return { success: true };
   } catch (error) {
     const errorMsg =

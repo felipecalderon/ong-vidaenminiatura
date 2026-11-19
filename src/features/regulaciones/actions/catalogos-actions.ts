@@ -8,6 +8,7 @@ import {
   crearItemCatalogoService,
   eliminarItemCatalogoService,
 } from "../services/catalogos-service";
+import { revalidarAtlasPublico } from "./revalidar-atlas-publico";
 
 export async function crearItemCatalogoAction(
   tipo: TipoCatalogoRegulacion,
@@ -48,6 +49,7 @@ export async function actualizarItemCatalogoAction(
     await actualizarItemCatalogoService(tipo, id, datos, usuario.id);
     revalidatePath("/administracion/regulaciones/catalogos");
     revalidatePath("/administracion/regulaciones");
+    revalidarAtlasPublico();
     return { success: true };
   } catch (error) {
     const errorMsg =
@@ -70,6 +72,7 @@ export async function eliminarItemCatalogoAction(
     await eliminarItemCatalogoService(tipo, id, usuario.id);
     revalidatePath("/administracion/regulaciones/catalogos");
     revalidatePath("/administracion/regulaciones");
+    revalidarAtlasPublico();
     return { success: true };
   } catch (error) {
     const errorMsg =
