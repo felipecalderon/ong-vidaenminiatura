@@ -22,7 +22,7 @@ export const navStructure: NavItem[] = [
     items: [
       { href: "/aprende", label: "Aprende" },
       { href: "/investigacion", label: "Investigación" },
-      { href: "/regulaciones", label: "Atlas de regulaciones" },
+      // { href: "/regulaciones", label: "Atlas de regulaciones" },
       { href: "/noticias", label: "Noticias" },
     ],
   },

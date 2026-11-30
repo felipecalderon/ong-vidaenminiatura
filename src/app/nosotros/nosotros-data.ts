@@ -94,7 +94,7 @@ export const ejesEstrategicos: EjeEstrategico[] = [
     nombre: "Gestión Financiera y Sostenibilidad",
     subtitulo: "Transparencia, probidad y financiamiento ético",
     descripcion:
-      "Gestionar fondos públicos y privados, aportes y dotaciones bajo los más altos estándares de transparencia y rendición de cuentas para asegurar la continuidad institucional.",
+      "Gestionar fondos públicos y privados, aportes y donaciones bajo los más altos estándares de transparencia y rendición de cuentas para asegurar la continuidad institucional.",
     icon: Landmark,
     estado: "en_desarrollo",
     objetivosAsociados: [9, 12],
