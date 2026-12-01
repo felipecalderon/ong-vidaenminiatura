@@ -22,7 +22,12 @@ export async function generarFirmaEvidenciaAction(
   ) {
     return { success: false, error: "Tipo de recurso no soportado." };
   }
-
+  if (!cloudinary_api_secret || !cloudinary_api_key || !cloudinary_cloud_name) {
+    return {
+      success: false,
+      error: "No se pudo conectar al servidor de carga multimedia",
+    };
+  }
   try {
     const timestamp = Math.round(Date.now() / 1000);
     const paramsToSign: Record<string, string | number | boolean> = {
