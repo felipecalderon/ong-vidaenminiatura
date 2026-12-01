@@ -503,3 +503,89 @@ model recursoNormativo {
 
   @@index([perfil_pais_id])
 }
+
+enum TipoInvertebrado {
+  POLINIZADORES
+  ARACNIDOS
+  INSECTOS_TERRESTRES
+  INVERTEBRADOS_ACUATICOS_MARINOS
+  MOLUSCOS_ANELIDOS
+  OTRO_NO_SEGURO
+}
+
+enum MotivoDenuncia {
+  VENTA_TRAFICO_ILEGAL
+  MALTRATO_CRUELDAD
+  DESTRUCCION_HABITAT_NIDOS
+  USO_INDEBIDO_PESTICIDAS
+  EXHIBICION_EXPLOTACION_COMERCIAL
+  OTRO
+}
+
+enum UrgenciaDenuncia {
+  URGENTE_EN_CURSO
+  PREVENTIVO_CONTINUO
+  HECHO_PASADO
+}
+
+enum TipoUbicacionDenuncia {
+  ESPACIO_FISICO
+  ENTORNO_DIGITAL
+}
+
+enum EstadoDenuncia {
+  RECIBIDA
+  EN_REVISION
+  EN_INVESTIGACION
+  RESUELTA
+  ARCHIVADA
+}
+
+enum TipoEvidenciaDenuncia {
+  IMAGEN
+  VIDEO
+  DOCUMENTO
+}
+
+model denuncia {
+  id                           String                  @id @default(uuid()) @db.Uuid
+  codigo_seguimiento           String                  @unique
+  tipos_invertebrado           TipoInvertebrado[]
+  motivos                      MotivoDenuncia[]
+  urgencia                     UrgenciaDenuncia
+  tipo_ubicacion               TipoUbicacionDenuncia
+  ubicacion_detalle            String
+  fecha_hecho                  DateTime?
+  fecha_desconocida_o_continua Boolean                 @default(false)
+  relato                       String                  @db.Text
+  es_anonima                   Boolean                 @default(false)
+  denunciante_nombre           String?
+  denunciante_correo           String?
+  denunciante_telefono         String?
+  estado                       EstadoDenuncia          @default(RECIBIDA)
+  fecha_creacion               DateTime                @default(now())
+  fecha_actualizacion          DateTime                @updatedAt
+
+  evidencias evidenciaDenuncia[]
+
+  @@index([estado])
+  @@index([urgencia])
+  @@index([es_anonima])
+  @@index([fecha_creacion])
+}
+
+model evidenciaDenuncia {
+  id              String                @id @default(uuid()) @db.Uuid
+  denuncia_id     String                @db.Uuid
+  url             String
+  public_id       String?
+  tipo            TipoEvidenciaDenuncia
+  nombre_original String
+  formato         String?
+  bytes           Int?
+  fecha_creacion  DateTime              @default(now())
+
+  denuncia denuncia @relation(fields: [denuncia_id], references: [id], onDelete: Cascade)
+
+  @@index([denuncia_id])
+}

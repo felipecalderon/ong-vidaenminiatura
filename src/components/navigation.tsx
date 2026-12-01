@@ -31,6 +31,7 @@ export const navStructure: NavItem[] = [
     label: "Actúa",
     items: [
       { href: "/peticiones", label: "Peticiones" },
+      { href: "/denuncias", label: "Denuncias" },
       { href: "/voluntarios", label: "Voluntariado" },
     ],
   },

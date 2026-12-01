@@ -45,7 +45,12 @@ export function obtenerFichaPublica(slug: string) {
       fecha_actualizacion_fuente: true,
       regulaciones_sustratos: {
         orderBy: [{ descripcion_original: "asc" }, { id: "asc" }],
-        select: { ...materiales, id: true, descripcion_original: true, notas: true },
+        select: {
+          ...materiales,
+          id: true,
+          descripcion_original: true,
+          notas: true,
+        },
       },
       regulaciones_productos: {
         orderBy: [{ tipo_producto: { nombre: "asc" } }, { id: "asc" }],
@@ -67,5 +72,9 @@ export function obtenerFichaPublica(slug: string) {
   });
 }
 
-export type PerfilExplorador = Awaited<ReturnType<typeof listarPerfilesPublicos>>[number];
-export type FichaPublica = NonNullable<Awaited<ReturnType<typeof obtenerFichaPublica>>>;
+export type PerfilExplorador = Awaited<
+  ReturnType<typeof listarPerfilesPublicos>
+>[number];
+export type FichaPublica = NonNullable<
+  Awaited<ReturnType<typeof obtenerFichaPublica>>
+>;

@@ -36,7 +36,9 @@ export type OpcionesAtlas = {
 };
 
 function leerValor(param: ParametrosAtlas[string], limite = 120) {
-  return typeof param === "string" ? param.trim().slice(0, limite) || undefined : undefined;
+  return typeof param === "string"
+    ? param.trim().slice(0, limite) || undefined
+    : undefined;
 }
 
 function leerEnum<T extends string>(
@@ -83,7 +85,10 @@ export function enlaceAtlas(filtros: FiltrosRegulacion = {}) {
   return query ? `/regulaciones?${query}` : "/regulaciones";
 }
 
-export function enlaceFichaAtlas(slug: string, filtros: FiltrosRegulacion = {}) {
+export function enlaceFichaAtlas(
+  slug: string,
+  filtros: FiltrosRegulacion = {},
+) {
   const pathname = `/regulaciones/${encodeURIComponent(slug)}`;
   const volver = serializarFiltrosAtlas(filtros);
   return volver ? `${pathname}?${new URLSearchParams({ volver })}` : pathname;
