@@ -37,6 +37,7 @@ export async function obtenerEstadisticasAdministracionRepository(): Promise<Est
     usuariosPorEstado,
     usuariosPorRol,
     voluntarios,
+    denuncias,
     categorias,
     totalInvitaciones,
   ] = await Promise.all([
@@ -47,6 +48,7 @@ export async function obtenerEstadisticasAdministracionRepository(): Promise<Est
     prisma.usuario.groupBy({ by: ["estado"], _count: { _all: true } }),
     prisma.usuario.groupBy({ by: ["rol"], _count: { _all: true } }),
     prisma.voluntario.groupBy({ by: ["estado"], _count: { _all: true } }),
+    prisma.denuncia.groupBy({ by: ["estado"], _count: { _all: true } }),
     prisma.categoria.groupBy({ by: ["activo"], _count: { _all: true } }),
     prisma.invitacion.count(),
   ]);
@@ -60,6 +62,7 @@ export async function obtenerEstadisticasAdministracionRepository(): Promise<Est
     publicaciones: agruparEstados(publicaciones),
     recursosEducativos: agruparEstados(recursosEducativos),
     voluntarios: agruparEstados(voluntarios),
+    denuncias: agruparEstados(denuncias),
     usuarios: {
       total: usuariosPorEstado.reduce(
         (total, grupo) => total + grupo._count._all,

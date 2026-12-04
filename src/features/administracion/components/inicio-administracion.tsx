@@ -332,7 +332,7 @@ export function InicioAdministracion({
                 Gestionar
               </Link>
             </div>
-            <div className="flex items-center justify-between gap-4 py-3 last:pb-0">
+            <div className="flex items-center justify-between gap-4 py-3">
               <div>
                 <dt className="text-sm font-semibold text-foreground">
                   Invitaciones
@@ -352,6 +352,26 @@ export function InicioAdministracion({
                   Ver
                 </Link>
               </div>
+            </div>
+            <div className="flex items-center justify-between gap-4 py-3 last:pb-0">
+              <div>
+                <dt className="text-sm font-semibold text-foreground">
+                  Denuncias
+                </dt>
+                <dd className="mt-1 text-xs text-muted-foreground">
+                  {formatoNumero.format(
+                    estadisticas.denuncias.porEstado.RECIBIDA ?? 0,
+                  )}{" "}
+                  recibidas de{" "}
+                  {formatoNumero.format(estadisticas.denuncias.total)}
+                </dd>
+              </div>
+              <Link
+                href="/administracion/denuncias"
+                className="text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                Gestionar
+              </Link>
             </div>
           </dl>
         </section>

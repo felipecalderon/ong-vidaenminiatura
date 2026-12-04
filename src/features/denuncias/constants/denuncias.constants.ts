@@ -143,4 +143,27 @@ export const FORMATOS_DOCUMENTO_PERMITIDOS = [
   "text/plain",
 ] as const;
 
+export const ESTADOS_DENUNCIA = [
+  {
+    value: "RECIBIDA",
+    label: "Recibida",
+  },
+  {
+    value: "EN_REVISION",
+    label: "En revisión",
+  },
+  {
+    value: "EN_INVESTIGACION",
+    label: "En investigación",
+  },
+  {
+    value: "RESUELTA",
+    label: "Resuelta",
+  },
+  {
+    value: "ARCHIVADA",
+    label: "Archivada",
+  },
+] as const;
+
 export const CARPETA_CLOUDINARY_DENUNCIAS = "insectos-vivos/denuncias";

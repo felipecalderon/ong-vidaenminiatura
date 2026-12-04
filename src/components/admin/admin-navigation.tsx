@@ -11,6 +11,7 @@ import {
   Menu,
   Newspaper,
   Settings,
+  ShieldAlert,
   Users,
 } from "lucide-react";
 import Link from "next/link";
@@ -84,6 +85,16 @@ const navigationGroups: AdminNavigationGroup[] = [
         href: "/administracion/invitaciones",
         label: "Invitaciones",
         icon: Mail,
+      },
+    ],
+  },
+  {
+    label: "Supervisión",
+    items: [
+      {
+        href: "/administracion/denuncias",
+        label: "Denuncias",
+        icon: ShieldAlert,
       },
     ],
   },

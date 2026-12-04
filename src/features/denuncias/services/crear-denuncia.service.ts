@@ -1,10 +1,13 @@
+import "server-only";
 import { randomBytes } from "node:crypto";
+import { after } from "next/server";
 import { cloudinary_cloud_name } from "@/lib/envs";
 import { registrarDenuncia } from "../repositories/crear-denuncia.repository";
 import {
   type CrearDenunciaInput,
   crearDenunciaSchema,
 } from "../schemas/crear-denuncia.schema";
+import { enviarEmailsDenunciaService } from "./enviar-emails-denuncia.service";
 
 function generarCodigoSeguimiento(): string {
   const year = new Date().getFullYear();
@@ -35,6 +38,21 @@ export async function crearDenunciaService(input: CrearDenunciaInput) {
 
   const codigoSeguimiento = generarCodigoSeguimiento();
   const denunciaCreada = await registrarDenuncia(codigoSeguimiento, data);
+
+  after(async () => {
+    try {
+      await enviarEmailsDenunciaService({
+        codigoSeguimiento: denunciaCreada.codigo_seguimiento,
+        fechaCreacion: denunciaCreada.fecha_creacion,
+        datos: data,
+      });
+    } catch (emailError) {
+      console.error(
+        "[Denuncias Service] Error no fatal despachando correos en segundo plano:",
+        emailError,
+      );
+    }
+  });
 
   return {
     id: denunciaCreada.id,

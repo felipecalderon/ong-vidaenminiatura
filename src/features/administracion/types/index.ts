@@ -9,6 +9,7 @@ export interface EstadisticasAdministracion {
   publicaciones: ConteosPorEstado;
   recursosEducativos: ConteosPorEstado;
   voluntarios: ConteosPorEstado;
+  denuncias: ConteosPorEstado;
   usuarios: {
     total: number;
     porEstado: Record<string, number>;
