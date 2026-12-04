@@ -7,8 +7,8 @@ import {
 export const tipoInvertebradoSchema = z.enum([
   "POLINIZADORES",
   "ARACNIDOS",
-  "INSECTOS_TERRESTRES",
-  "INVERTEBRADOS_ACUATICOS_MARINOS",
+  "INSECTOS",
+  "INVERTEBRADOS_ACUATICOS",
   "MOLUSCOS_ANELIDOS",
   "OTRO_NO_SEGURO",
 ]);

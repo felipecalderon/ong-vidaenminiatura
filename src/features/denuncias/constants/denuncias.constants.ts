@@ -10,12 +10,12 @@ export const TIPOS_INVERTEBRADO = [
     examples: "Tarántulas, arañas, escorpiones",
   },
   {
-    value: "INSECTOS_TERRESTRES",
-    label: "Insectos terrestres",
+    value: "INSECTOS",
+    label: "Insectos en general",
     examples: "Escarabajos, hormigas, mantis, grillos",
   },
   {
-    value: "INVERTEBRADOS_ACUATICOS_MARINOS",
+    value: "INVERTEBRADOS_ACUATICOS",
     label: "Invertebrados acuáticos o marinos",
     examples: "Cangrejos, pulpos, corales, erizos",
   },
