@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import { ImageUploader } from "@/components/image-uploader";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { fieldLabelClassName } from "@/components/ui/field-styles";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -39,21 +40,34 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
     <form
       action={formAction}
       onSubmit={handleSubmit}
-      className="space-y-6 max-w-2xl mx-auto p-8 border border-outline-variant bg-card dark:"
+      className="relative isolate mx-auto max-w-2xl space-y-6 overflow-hidden rounded-[1.9rem_1.9rem_0.8rem_1.9rem] border border-ui-card-edge bg-ui-card p-6 shadow-[var(--ui-card-shadow)] sm:p-8"
     >
-      <h2 className="text-3xl font-bold border-b border-outline-variant pb-3 mb-6">
-        Nueva Petición
-      </h2>
+      <span
+        aria-hidden="true"
+        className="ommatidia-field pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_62%)]"
+      />
+
+      <div className="border-b border-ui-card-edge/80 pb-4">
+        <span className="block font-label text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-primary">
+          Registro de petición
+        </span>
+        <h2 className="mt-1.5 font-headline text-3xl font-black tracking-[-0.03em]">
+          Nueva Petición
+        </h2>
+      </div>
 
       {state.error && (
-        <div className="p-4 border border-red-600 bg-red-100 text-red-800 font-semibold text-sm">
+        <div
+          role="alert"
+          className="rounded-[1.1rem_1.1rem_0.45rem_1.1rem] border border-destructive/35 bg-destructive/10 p-4 text-sm font-semibold text-destructive"
+        >
           {state.error}
         </div>
       )}
 
       {/* Titulo */}
       <div className="space-y-2">
-        <Label htmlFor="titulo" className="text-lg font-bold">
+        <Label htmlFor="titulo" className={fieldLabelClassName}>
           Título de la petición *
         </Label>
         <Input
@@ -64,10 +78,9 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
           onChange={(e) => validateField("titulo", e.target.value)}
           onBlur={(e) => validateField("titulo", e.target.value)}
           required
-          className="border border-outline-variant text-base py-6"
         />
         {getFieldError("titulo") && (
-          <p className="text-red-600 text-sm font-semibold">
+          <p role="alert" className="text-sm font-semibold text-destructive">
             {getFieldError("titulo")}
           </p>
         )}
@@ -75,7 +88,7 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
 
       {/* Categoria */}
       <div className="space-y-2">
-        <Label htmlFor="categoriaId" className="text-lg font-bold">
+        <Label htmlFor="categoriaId" className={fieldLabelClassName}>
           Categoría *
         </Label>
         <Select
@@ -84,10 +97,10 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
           onValueChange={(val) => validateField("categoriaId", val)}
           required
         >
-          <SelectTrigger className="border border-outline-variant py-6 text-base bg-background">
+          <SelectTrigger className="w-full">
             <SelectValue placeholder="Selecciona una categoría" />
           </SelectTrigger>
-          <SelectContent className="border border-outline-variant bg-background">
+          <SelectContent className="rounded-2xl border-ui-card-edge bg-surface">
             {categorias.map((c) => (
               <SelectItem key={c.id} value={c.id}>
                 {c.nombre}
@@ -96,7 +109,7 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
           </SelectContent>
         </Select>
         {getFieldError("categoriaId") && (
-          <p className="text-red-600 text-sm font-semibold">
+          <p role="alert" className="text-sm font-semibold text-destructive">
             {getFieldError("categoriaId")}
           </p>
         )}
@@ -104,7 +117,7 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
 
       {/* Contenido */}
       <div className="space-y-2">
-        <Label htmlFor="contenido" className="text-lg font-bold">
+        <Label htmlFor="contenido" className={fieldLabelClassName}>
           Cuerpo o explicación detallada *
         </Label>
         <Textarea
@@ -116,10 +129,9 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
           onBlur={(e) => validateField("contenido", e.target.value)}
           required
           rows={8}
-          className="border border-outline-variant text-base"
         />
         {getFieldError("contenido") && (
-          <p className="text-red-600 text-sm font-semibold">
+          <p role="alert" className="text-sm font-semibold text-destructive">
             {getFieldError("contenido")}
           </p>
         )}
@@ -127,7 +139,7 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
 
       {/* Imagen */}
       <div className="space-y-3">
-        <Label htmlFor="imagen" className="text-lg font-bold">
+        <Label htmlFor="imagen" className={fieldLabelClassName}>
           Imagen destacada *
         </Label>
 
@@ -137,7 +149,7 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
         />
 
         {getFieldError("imagen") && (
-          <p className="text-red-600 text-sm font-semibold">
+          <p role="alert" className="text-sm font-semibold text-destructive">
             {getFieldError("imagen")}
           </p>
         )}
@@ -145,7 +157,7 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
 
       {/* Meta Firmas */}
       <div className="space-y-2">
-        <Label htmlFor="meta_firmas" className="text-lg font-bold">
+        <Label htmlFor="meta_firmas" className={fieldLabelClassName}>
           Meta de firmas *
         </Label>
         <Input
@@ -157,24 +169,23 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
           onBlur={(e) => validateField("meta_firmas", e.target.value)}
           required
           min={10}
-          className="border border-outline-variant text-base py-6"
         />
         {getFieldError("meta_firmas") && (
-          <p className="text-red-600 text-sm font-semibold">
+          <p role="alert" className="text-sm font-semibold text-destructive">
             {getFieldError("meta_firmas")}
           </p>
         )}
       </div>
 
       {/* Destacado */}
-      <div className="flex flex-row items-start space-x-3 space-y-0 p-4 border border-outline-variant rounded-md">
+      <div className="flex flex-row items-start gap-3 rounded-[1.1rem_1.1rem_0.45rem_1.1rem] border border-ui-field-edge bg-ui-field p-4 shadow-[var(--ui-inset-shadow)]">
         <Checkbox
           id="destacado"
           name="destacado"
           defaultChecked={state.fields?.destacado === true}
         />
         <div className="space-y-1 leading-none">
-          <Label htmlFor="destacado" className="font-bold cursor-pointer">
+          <Label htmlFor="destacado" className="cursor-pointer font-semibold">
             Marcar como destacado
           </Label>
           <p className="text-sm text-muted-foreground">
@@ -186,12 +197,13 @@ export function CrearPeticionForm({ categorias }: CrearPeticionFormProps) {
 
       <Button
         type="submit"
+        size="lg"
         disabled={isPending}
-        className="w-full text-xl font-bold py-6 border border-outline-variant dark: hover: dark:hover: disabled:opacity-50"
+        className="w-full font-label text-xs uppercase tracking-[0.18em]"
       >
         {isPending ? (
           <>
-            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+            <Loader2 className="h-4 w-4 animate-spin" />
             Creando petición...
           </>
         ) : (

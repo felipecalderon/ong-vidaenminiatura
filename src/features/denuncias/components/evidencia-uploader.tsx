@@ -10,6 +10,7 @@ import {
   UploadCloud,
   XCircle,
 } from "lucide-react";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { formatearPeso } from "@/lib/preparar-imagen";
@@ -112,11 +113,13 @@ export function EvidenciaUploader({
             >
               <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-container text-on-surface-variant">
                 {item.previewUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
                     src={item.previewUrl}
                     alt={item.nombre}
-                    className="h-full w-full object-cover"
+                    fill
+                    unoptimized
+                    sizes="48px"
+                    className="object-cover"
                   />
                 ) : item.tipo === "VIDEO" ? (
                   <Film className="h-5 w-5 text-primary" aria-hidden="true" />
@@ -158,7 +161,7 @@ export function EvidenciaUploader({
                 )}
 
                 {item.estado === "listo" && (
-                  <p className="flex items-center gap-1 text-[11px] text-tertiary">
+                  <p className="flex items-center gap-1 text-[11px] text-tertiary-ink">
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                     <span>Listo · {formatearPeso(item.bytes)}</span>
                   </p>

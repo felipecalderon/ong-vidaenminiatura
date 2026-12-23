@@ -163,7 +163,7 @@ export default async function PublicacionDetailPage({
             href={publicacion.enlace}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2 font-label text-sm font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-fixed-dim"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2 font-label text-sm font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-ui-action-hover"
           >
             Ir al documento oficial
             <ExternalLink className="h-4 w-4" />

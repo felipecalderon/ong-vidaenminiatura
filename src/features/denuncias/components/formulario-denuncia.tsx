@@ -57,7 +57,7 @@ export function FormularioDenuncia() {
   if (codigoSeguimiento) {
     return (
       <div className="rounded-2xl border border-outline-variant bg-surface p-6 text-center space-y-6 sm:p-10">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-tertiary/12 text-tertiary">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-tertiary/12 text-tertiary-ink">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </div>
 
@@ -84,7 +84,7 @@ export function FormularioDenuncia() {
           >
             {copiado ? (
               <>
-                <Check className="h-3.5 w-3.5 text-tertiary" />
+                <Check className="h-3.5 w-3.5 text-tertiary-ink" />
                 Copiado
               </>
             ) : (

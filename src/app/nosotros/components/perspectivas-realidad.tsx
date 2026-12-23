@@ -43,7 +43,7 @@ export const PerspectivasSection = () => {
           <div className="absolute top-0 right-0 h-24 w-24 translate-x-1/3 -translate-y-1/3 rounded-full bg-linear-to-br from-tertiary/5 to-transparent group-hover:scale-150 transition-transform duration-700" />
           <div className="relative z-10">
             <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-tertiary/10 to-tertiary/5 border border-tertiary/10">
-              <Flower2 className="h-5 w-5 text-tertiary" />
+              <Flower2 className="h-5 w-5 text-tertiary-ink" />
             </div>
             <h3 className="text-lg font-headline font-bold text-on-background mb-3">
               La Visión Ultravioleta

@@ -81,9 +81,12 @@ export function Header({ usuarioAutenticado, currentTheme }: HeaderProps) {
                 <div className="mt-auto flex flex-col gap-4 pt-6 border-t border-outline-variant/60">
                   <div className="flex items-center justify-between px-2">
                     <span className="text-sm font-bold text-on-surface-variant font-label uppercase tracking-widest">
-                      Tema
+                      Vista
                     </span>
-                    <ThemeToggle currentTheme={currentTheme} />
+                    <ThemeToggle
+                      currentTheme={currentTheme}
+                      showLabel="always"
+                    />
                   </div>
 
                   <AccountAccess

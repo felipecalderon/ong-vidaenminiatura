@@ -41,7 +41,7 @@ export const FundadoresSection = () => {
                 className={`absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-2xl border backdrop-blur-md shadow-md ${
                   f.tema === "primary"
                     ? "border-primary/20 bg-primary/10 text-primary"
-                    : "border-tertiary/20 bg-tertiary/10 text-tertiary"
+                    : "border-tertiary/20 bg-tertiary/10 text-tertiary-ink"
                 }`}
               >
                 <span className="text-2xl">{f.emoji}</span>
@@ -62,7 +62,9 @@ export const FundadoresSection = () => {
                 <div className="mb-2">
                   <span
                     className={`text-xs font-label uppercase tracking-[0.15em] font-semibold ${
-                      f.tema === "primary" ? "text-primary" : "text-tertiary"
+                      f.tema === "primary"
+                        ? "text-primary"
+                        : "text-tertiary-ink"
                     }`}
                   >
                     {f.rol}

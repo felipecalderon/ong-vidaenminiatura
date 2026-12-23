@@ -1,69 +1,72 @@
 import { ArrowUpRight, Compass } from "lucide-react";
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
 import { ejesEstrategicos } from "../nosotros-data";
 
 export const EjesAccionSection = () => {
   return (
     <section id="ejes-estrategicos" className="relative space-y-12">
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-label uppercase tracking-widest text-primary">
-          <Compass className="h-3.5 w-3.5" />
-          <span>Marco Estatutario de Acción</span>
-        </div>
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-headline font-black tracking-tighter text-on-background">
+      <div className="mx-auto max-w-2xl space-y-4 text-center">
+        <Badge variant="outline" className="text-primary">
+          <Compass className="size-3.5" />
+          Marco Estatutario de Acción
+        </Badge>
+        <h2 className="text-3xl font-headline font-black tracking-[-0.03em] text-on-background md:text-4xl lg:text-5xl">
           Nuestros 6 Ejes de Acción
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {ejesEstrategicos.map((eje) => {
           const Icon = eje.icon;
           const esActivo = eje.estado === "activo";
 
           const CardContent = (
-            <div className="relative z-10 flex flex-col h-full">
-              {/* Header de la tarjeta */}
-              <div className="flex items-start justify-between gap-4 mb-5">
+            <div className="relative z-10 flex h-full flex-col">
+              <div className="mb-5 flex items-start justify-between gap-4">
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition-colors duration-300 ${
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[1.1rem_1.1rem_0.4rem_1.1rem] border shadow-[var(--ui-inset-shadow)] transition-colors duration-300 ${
                     esActivo
-                      ? "bg-primary/10 border-primary/20 text-primary group-hover:bg-primary group-hover:text-on-primary"
-                      : "bg-surface-container border-outline-variant/60 text-on-surface-variant"
+                      ? "border-primary/25 bg-primary/10 text-primary group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary"
+                      : "border-ui-card-edge bg-ui-field text-on-surface-variant"
                   }`}
                 >
                   <Icon className="h-6 w-6" />
                 </div>
                 <div className="flex items-center gap-2">
-                  <span
-                    className={`text-[10px] font-label font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
-                      esActivo
-                        ? "bg-primary/10 text-primary border-primary/20"
-                        : "bg-surface-container text-on-surface-variant/80 border-outline-variant/40"
-                    }`}
-                  >
+                  <Badge variant={esActivo ? "default" : "secondary"}>
                     {esActivo ? "Operativo" : "Implementando"}
-                  </span>
+                  </Badge>
                   {eje.ruta && (
-                    <div className="h-7 w-7 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant group-hover:text-primary group-hover:bg-primary/10 transition-colors">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-8 place-items-center rounded-full border border-ui-card-edge bg-ui-field text-on-surface-variant transition-[transform,color,background-color,border-color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary motion-reduce:transition-none"
+                    >
                       <ArrowUpRight className="h-4 w-4" />
-                    </div>
+                    </span>
                   )}
                 </div>
               </div>
 
-              {/* Títulos y descripción */}
-              <div className="space-y-2 mb-4 text-center">
-                <h3 className="text-lg font-headline font-bold text-on-background group-hover:text-primary transition-colors">
+              <div className="space-y-2">
+                <h3 className="font-headline text-xl font-black leading-tight tracking-[-0.02em] text-on-background transition-colors group-hover:text-primary">
                   {eje.nombre}
                 </h3>
-                <p className="text-xs font-label uppercase tracking-wider text-primary/80 font-medium">
+                <p className="font-label text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-primary">
                   {eje.subtitulo}
                 </p>
-                <p className="text-xs md:text-sm text-on-surface-variant font-body leading-relaxed pt-1">
+                <p className="pt-1 text-sm font-body leading-relaxed text-on-surface-variant">
                   {eje.descripcion}
                 </p>
               </div>
             </div>
+          );
+
+          const overlay = (
+            <span
+              aria-hidden="true"
+              className="ommatidia-field pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]"
+            />
           );
 
           if (eje.ruta) {
@@ -71,9 +74,9 @@ export const EjesAccionSection = () => {
               <Link
                 key={eje.id}
                 href={eje.ruta}
-                className="group relative flex flex-col justify-between rounded-2xl border border-outline-variant/60 bg-surface p-6 md:p-8 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md cursor-pointer backdrop-blur-sm overflow-hidden"
+                className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[1.65rem_1.65rem_0.75rem_1.65rem] border border-ui-card-edge bg-ui-card p-6 shadow-[var(--ui-inset-shadow)] transition-[border-color,background-color,box-shadow] duration-300 hover:border-ui-card-edge-hover hover:bg-ui-card-hover hover:shadow-[var(--ui-card-shadow)] focus-ring md:p-7"
               >
-                <div className="absolute top-0 right-0 h-32 w-32 translate-x-1/3 -translate-y-1/3 rounded-full bg-linear-to-br from-primary/5 to-transparent group-hover:scale-150 transition-transform duration-700" />
+                {overlay}
                 {CardContent}
               </Link>
             );
@@ -82,9 +85,8 @@ export const EjesAccionSection = () => {
           return (
             <div
               key={eje.id}
-              className="group relative flex flex-col justify-between rounded-2xl border border-outline-variant/60 bg-surface p-6 md:p-8 backdrop-blur-sm overflow-hidden"
+              className="relative isolate flex flex-col justify-between overflow-hidden rounded-[1.65rem_1.65rem_0.75rem_1.65rem] border border-ui-card-edge bg-ui-card p-6 shadow-[var(--ui-inset-shadow)] md:p-7"
             >
-              <div className="absolute top-0 right-0 h-32 w-32 translate-x-1/3 -translate-y-1/3 rounded-full bg-linear-to-br from-tertiary/5 to-transparent group-hover:scale-150 transition-transform duration-700" />
               {CardContent}
             </div>
           );

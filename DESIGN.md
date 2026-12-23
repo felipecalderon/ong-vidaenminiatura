@@ -55,9 +55,10 @@ typography:
 rounded:
   sm: "0.25rem"
   md: "0.5rem"
-  lg: "0.5rem"
-  xl: "0.75rem"
-  card: "0.75rem"
+  lg: "0.75rem"
+  xl: "1rem"
+  card: "1.65rem 1.65rem 0.75rem 1.65rem"
+  field: "1.1rem 1.1rem 0.45rem 1.1rem"
   full: "9999px"
 spacing:
   xs: "0.5rem"
@@ -71,13 +72,13 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "#ffffff"
     typography: "{typography.label}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.full}"
     padding: "1rem 2rem"
   button-secondary:
     backgroundColor: "transparent"
     textColor: "{colors.foreground}"
     typography: "{typography.label}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.full}"
     padding: "1rem 2rem"
   card:
     backgroundColor: "{colors.surface}"
@@ -169,46 +170,64 @@ El ritmo vertical se apoya en secciones de aproximadamente `4rem` (`mb-16`, `py-
 
 ## Elevation & Depth
 
-El sistema combina capas tonales con sombras suaves. Las superficies comunes se distinguen por color y borde; las sombras aparecen en tarjetas, diálogos, navegación flotante y estados hover. El hero destacado añade imagen, gradiente de lectura y un panel translúcido con `backdrop-blur-md` para separar acción y contenido sin perder la imagen.
+El sistema combina capas tonales con luz interior y sombras suaves. Las superficies comunes se distinguen por color y borde; las sombras aparecen en tarjetas, diálogos, navegación flotante y estados hover. El hero destacado añade imagen, gradiente de lectura y un panel translúcido con `backdrop-blur-md` para separar acción y contenido sin perder la imagen.
+
+**Luz antes que sombra.** Una ficha no se levanta con `translate-y` al hacer hover: se ilumina el borde, se aclara la superficie y se revela la trama de ojo compuesto. La sombra de ficha (`--ui-card-shadow`) es una consecuencia, no el gesto principal. El resplandor permanente y el cristal decorativo en todas las tarjetas quedan fuera.
 
 ### Shadow Vocabulary
 
-- **Control sutil** (`shadow-xs`): inputs, filtros, controles y elementos de navegación.
-- **Tarjeta** (`shadow-sm`): tarjetas de contenido y elevación hover moderada.
-- **Panel** (`shadow-md` / `shadow-lg`): menús, diálogos y tarjetas institucionales elevadas.
-- **Hero destacado** (`shadow-2xl`): panel de progreso sobre imagen.
+- **Control sutil** (`--ui-inset-shadow`): input, filtro y botón secundario; luz interior de 1 px, no un halo.
+- **Ficha** (`--ui-card-shadow`): aparece solo en hover de una ficha interactiva; tiene desplazamiento y desenfoque.
+- **Acción** (`0 8px 20px -12px var(--primary)`): sombra corta y teñida para el botón primario.
+- **Panel / diálogo**: sombra funcional con desplazamiento, reservada para superficies superpuestas.
 
 ## Shapes
 
-La forma base es suave y utilitaria: radios de `4px`, `8px`, `12px` y `9999px` para chips y controles completamente redondeados. Tarjetas de contenido suelen usar `rounded-xl` o `rounded-2xl`; héroes institucionales y bloques destacados pueden subir a `rounded-3xl`. Los bordes son finos, en `outline-variant`, y la geometría debe mantenerse contenida y legible.
+La forma base es suave pero no simétrica. Fichas y campos usan tres esquinas amplias y una menos redondeada —la **punta de ala**—: las fichas en `1.65rem 1.65rem 0.75rem 1.65rem` y los campos en `1.1rem 1.1rem 0.45rem 1.1rem`. El patrón se repite con radios anidados en el marco de la foto y en los botones de icono. Los botones de acción son cápsulas. Evitar mezclar radios de plantilla (`rounded-lg`, `rounded-2xl`, `rounded-full` sin criterio) en la misma pieza.
+
+### Kit de observación de campo
+
+- **Ficha (`--ui-card`, `--ui-card-edge`)**: superficie de papel frío de día / violeta profundo de noche; borde visible; marco de placa para la imagen con margen propio; cabecera de registro con metadatos reales.
+- **Campo (`--ui-field`, `--ui-field-edge`)**: banda de registro de 48 px de alto. Su borde de reposo debe llegar a 3:1 sobre el fondo; al enfocar suma borde primario y un anillo de 3 px. No usar solo una línea inferior.
+- **Botón de acción**: cápsula con filo interior de 1 px y, si hay icono final, núcleo circular. Hover con `--ui-action-hover` mantiene o mejora el contraste (nunca el antiguo `primary-fixed-dim` sobre blanco).
+- **Etiqueta de espécimen**: badge con punto, versalitas y esquina inferior derecha más cerrada. El color de una categoría va en punto o borde, no en el texto.
+- **Trama de ojo compuesto**: utilidad `ommatidia-field`. Se revela en hover/foco sobre una zona enmascarada; nunca cubre texto ni toda la página.
+- **Visor**: el toggle de tema se llama **Vista** y alterna entre «Humana» y «De abeja», con un glifo de ojo humano / ojo compuesto. En cabecera la etiqueta aparece desde `lg`; en el menú móvil siempre.
+
+### Modos: misma arquitectura, otra luz
+
+- **Día · cuaderno de campo**: `--ui-card` casi blanco cálido, `--ui-field` lila muy claro, bordes violeta pizarra, sombra breve teñida. El verde de texto es `--tertiary-ink` (`#047857`, 5.48:1 sobre blanco); el esmeralda vivo queda para barras y rellenos.
+- **Noche · visor ultravioleta**: `--ui-card` violeta profundo, `--ui-field` algo más claro, filo interior blanco al 7 %, borde primario y cian para progreso. El brillo se concentra en foco, hover y datos de avance; no en todas las superficies.
+- **Contraste**: texto normal ≥4.5:1, texto grande ≥3:1, límites de campo y foco ≥3:1. El antiguo verde `#10b981` daba 2.54:1 como texto sobre blanco y el hover `#8b5cf6` con blanco 4.23:1; ambos quedan reemplazados por sus roles de tinta.
+- **Movimiento**: transiciones de 200–300 ms; la entrada de las fichas es luz y borde, no un salto vertical. Todo respeta `prefers-reduced-motion`.
 
 ## Components
 
 ### Buttons
 
-- **Shape:** radios de `8px` a `12px`.
-- **Primary:** violeta de activismo sobre blanco, padding habitual `16px 32px`, etiqueta en mayúsculas con tracking amplio.
-- **Hover / Focus:** violeta luminoso en hover; focus visible con anillo basado en `--ring`; acciones usan transiciones breves y escala activa ligera.
-- **Secondary / Ghost:** fondo transparente, borde `outline-variant`, texto principal y fondo de superficie alto en hover.
+- **Forma:** cápsula (`rounded-full`), altura táctil de 44 px en tamaño default; `sm` queda para interfaz densa.
+- **Primary:** violeta de activismo, filo interior de 1 px, sombra corta. Con icono final, este vive en un núcleo circular que avanza levemente en hover. En oscuro el texto es tinta profunda sobre lila luminoso.
+- **Outline:** ya no es transparente: es una banda de campo con borde `--ui-field-edge`, fondo `--ui-field` y luz interior. **Ghost:** solo texto y fondo de campo en hover.
+- **Estados:** `focus-visible` con anillo de 3 px + offset de 2 px; activo se hunde 1 px; disabled mantiene contraste textual al 50–55 %; loading conserva el ancho y anuncia el proceso.
 
 ### Chips
 
-- **Style:** píldora (`rounded-full`) con fondo violeta translúcido o verde translúcido y borde tenue.
-- **State:** etiquetas de categoría y estados informativos; texto pequeño, pesado, uppercase y tracking amplio.
+- **Style:** etiqueta de espécimen con punto `before`, borde y una esquina más cerrada. Nada de píldora genérica.
+- **State:** variantes semánticas (`default`, `secondary`, `destructive`, `outline`); el color de categoría se aplica a punto o borde, nunca al texto.
 
 ### Cards / Containers
 
-- **Corner Style:** `12px` en tarjetas base; `16px–24px` en bloques institucionales.
-- **Background:** `surface` para contenido; `surface-container` para agrupación y hero.
-- **Shadow Strategy:** flat con borde en reposo; `shadow-sm` o `shadow-lg` para hover y elevación funcional.
-- **Border:** `outline-variant`, ocasionalmente con opacidad reducida.
-- **Internal Padding:** `24px–32px` según densidad.
+- **Ficha de observación:** componente compartido `FichaObservacion`, con `FichaMedia`, `FichaAccion`, `FichaMeta` y `FichaMetaDot`.
+- **Anatomía:** imagen enmarcada con margen · cabecera de registro con fecha/autor/categoría reales · titular · resumen · pie con acción en anillo circular.
+- **Superficie:** `bg-ui-card` + `border-ui-card-edge` + `--ui-inset-shadow` en reposo; hover con borde `--ui-card-edge-hover`, fondo `--ui-card-hover`, sombra `--ui-card-shadow` y trama enmascarada. No se traduce la tarjeta entera.
+- **Progreso:** `MedidorFirmas`: cifra, meta, regla con marcas al 25/50/75 % y relleno verde/cian; `role=progressbar` con valores reales.
 
 ### Inputs / Fields
 
-- **Style:** borde fino, fondo transparente o `surface`, altura habitual `36px`, padding horizontal `12px`, radio `8px`.
-- **Focus:** cambio de borde a primary y anillo de aproximadamente `3px`.
-- **Error / Disabled:** rojo semántico para error; opacidad reducida y cursor deshabilitado para disabled.
+- **Banda de registro:** la clase `fieldControlClassName` se comparte entre `Input`, `Textarea`, `Select` y `Checkbox`. Altura de 48 px, padding horizontal 16 px, fondo `--ui-field`, borde `--ui-field-edge`, luz interior.
+- **Focus:** borde primario + anillo de 3 px + superficie `background`; no se elimina el outline sin reemplazo.
+- **Error / Disabled:** borde y texto semántico `destructive`, mensaje inline con `role=alert`; disabled con opacidad reducida y sin hover.
+- **Agrupación:** los formularios largos usan pasos numerados (`01`, `02`, `03`) únicamente cuando el numero ordena de verdad el recorrido. El formulario de voluntariado y la creación de petición son la referencia.
 
 ### Navigation
 
@@ -216,7 +235,7 @@ La navegación usa labels compactos y pesados, enlaces con `rounded-full`, y el 
 
 ### Petition Progress
 
-El progreso de firmas es un componente distintivo: cifra grande en tipografía headline, meta secundaria, barra de `8px` redondeada y relleno verde. En destacados puede vivir sobre una superficie translúcida con blur y conectarse directamente a la acción “Firmar”.
+El progreso de firmas usa `MedidorFirmas`: cifra grande en tipografía headline, meta escrita, barra de 10 px con marcas calibradas y relleno verde (día) / cian (noche). Se usa en la ficha de petición, el destacado de portada y la columna lateral del detalle.
 
 ### Ultraviolet Image
 
@@ -227,6 +246,9 @@ En modo oscuro, las imágenes con clase `ultraviolet-image` reciben una transici
 ### Do:
 
 - **Do** usar violeta para la acción principal y verde para progreso o vida ecológica.
+- **Do** usar los tokens `ui-*` para superficies, bordes y estados; no agregar `dark:` por componente.
+- **Do** repetir el gesto de punta de ala y los radios anidados en fichas, campos y etiquetas.
+- **Do** reservar la trama de ojo compuesto para hover/foco en una zona enmascarada.
 - **Do** mantener una jerarquía fuerte entre titulares pesados, cuerpo legible y labels compactos.
 - **Do** usar superficies tonales, bordes finos y sombras como señales funcionales.
 - **Do** conservar el contraste y la legibilidad cuando se active la vista ultravioleta.
@@ -239,7 +261,9 @@ En modo oscuro, las imágenes con clase `ultraviolet-image` reciben una transici
 - **Don't** aplicar el filtro ultravioleta a toda imagen sin considerar lectura y contexto.
 - **Don't** usar sombras pesadas como decoración donde una capa tonal o un borde sea suficiente.
 - **Don't** sacrificar legibilidad por una apariencia tecnológica o luminosa.
+- **Don't** usar `hover:bg-primary-fixed-dim` con texto blanco ni `text-tertiary` en texto pequeño sobre blanco: usar `--ui-action-hover` y `--tertiary-ink`.
+- **Don't** rellenar todas las tarjetas con brillo ni aplicar la trama a toda la página.
 
 ## Portada: dirección comprometida
 
-La portada usa una composición editorial asimétrica: el hero presenta la declaración institucional junto al ojo de abeja y la petición activa funciona como una segunda escena de observación, con la acción de firmar visible en el mismo campo. Las tarjetas secundarias son superficies de lectura —no mosaicos decorativos— y se elevan sólo al interactuar. El cian identifica vida y progreso; el violeta identifica causa, navegación y acción.
+La portada usa una composición editorial asimétrica: el hero presenta la declaración institucional junto al ojo de abeja y la petición activa funciona como una segunda escena de observación, con la acción de firmar visible en el mismo campo. Las tarjetas secundarias son fichas de lectura —no mosaicos decorativos— y se iluminan al interactuar, sin saltar. El cian identifica vida y progreso; el violeta identifica causa, navegación y acción.

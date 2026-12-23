@@ -30,7 +30,7 @@ export function PasoContactoPrivacidad({
       <div className="flex items-start justify-between gap-4 rounded-xl border border-outline-variant/80 bg-surface-container-low p-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Lock className="h-4 w-4 text-tertiary" aria-hidden="true" />
+            <Lock className="h-4 w-4 text-tertiary-ink" aria-hidden="true" />
             <Label
               htmlFor="denuncia-anonima"
               className="cursor-pointer text-base font-headline font-bold text-on-surface"
@@ -164,7 +164,7 @@ export function PasoContactoPrivacidad({
       {/* Resumen compacto antes de enviar */}
       <div className="flex items-start gap-3 rounded-xl border border-tertiary/25 bg-tertiary/8 p-4 text-xs text-on-surface-variant">
         <ShieldCheck
-          className="mt-0.5 h-4 w-4 shrink-0 text-tertiary"
+          className="mt-0.5 h-4 w-4 shrink-0 text-tertiary-ink"
           aria-hidden="true"
         />
         <div className="space-y-1">

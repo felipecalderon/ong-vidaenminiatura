@@ -180,7 +180,7 @@ export default async function RecursoEducativoDetailPage({
         </p>
         <div className="flex flex-col gap-3 sm:flex-row justify-center items-center">
           <Link href="/peticiones">
-            <span className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 font-label text-sm font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-primary-fixed-dim sm:w-auto">
+            <span className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 font-label text-sm font-bold uppercase tracking-widest text-on-primary transition-colors hover:bg-ui-action-hover sm:w-auto">
               Firmar una petición
             </span>
           </Link>

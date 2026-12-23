@@ -7,6 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* Alias histórico del sistema: la tinta de lectura sigue siendo foreground. */
+  --color-on-background: var(--foreground);
 
   --color-primary: var(--primary);
   --color-primary-fixed-dim: var(--primary-fixed-dim);
@@ -36,6 +38,20 @@
   --color-outline-variant: var(--outline-variant);
 
   --color-error: var(--error);
+
+  /* Roles de la UI de campo: no son colores de marca nuevos, son
+     superficies y estados que se adaptan a cada modo de visión. */
+  --color-ui-card: var(--ui-card);
+  --color-ui-card-hover: var(--ui-card-hover);
+  --color-ui-card-edge: var(--ui-card-edge);
+  --color-ui-card-edge-hover: var(--ui-card-edge-hover);
+  --color-ui-field: var(--ui-field);
+  --color-ui-field-hover: var(--ui-field-hover);
+  --color-ui-field-edge: var(--ui-field-edge);
+  --color-ui-field-edge-hover: var(--ui-field-edge-hover);
+  --color-ui-action-hover: var(--ui-action-hover);
+  --color-ui-ommatidia: var(--ui-ommatidia);
+  --color-tertiary-ink: var(--tertiary-ink);
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
@@ -140,6 +156,7 @@
   --secondary-container: #e5e7eb;
 
   --tertiary: #10b981;
+  --tertiary-ink: #047857;
 
   --surface: #ffffff;
   --surface-dim: #f4f4f5;
@@ -157,6 +174,22 @@
   --outline: #d4d4d8;
   --outline-variant: #cbd5e1;
   --error: #dc2626;
+
+  /* Día: cuaderno de campo. Superficies de papel, tinta violeta y una
+     luz corta. Los bordes de campo pasan 3:1 sobre el papel. */
+  --ui-card: #fffefa;
+  --ui-card-hover: #fbf8ff;
+  --ui-card-edge: #cdc3e7;
+  --ui-card-edge-hover: #8b5cf6;
+  --ui-field: #f7f4fd;
+  --ui-field-hover: #f2edfc;
+  --ui-field-edge: #8b7ab8;
+  --ui-field-edge-hover: #6d4bc6;
+  --ui-action-hover: #6427cc;
+  --ui-ommatidia: #7c3aed24;
+  --ui-sheen: #ffffffcc;
+  --ui-inset-shadow: inset 0 1px 0 #ffffffcc, inset 0 1px 2px #31145a0d;
+  --ui-card-shadow: 0 28px 60px -32px #4c1d9547;
 }
 
 .dark {
@@ -190,6 +223,33 @@
   --outline: #7e22ce;
   --outline-variant: #44206d;
   --error: #ef4444;
+
+  /* Noche: visor ultravioleta. Misma arquitectura, luz más profunda y
+     localizada. Los bordes de campo pasan 3:1 sobre el panel nocturno. */
+  --ui-card: #120b2c;
+  --ui-card-hover: #1a103a;
+  --ui-card-edge: #5a398a;
+  --ui-card-edge-hover: #c084fc;
+  --ui-field: #181132;
+  --ui-field-hover: #201741;
+  --ui-field-edge: #8068b8;
+  --ui-field-edge-hover: #c084fc;
+  --ui-action-hover: #d8b4fe;
+  --ui-ommatidia: #22d3ee2b;
+  --ui-sheen: #ffffff12;
+  --ui-inset-shadow: inset 0 1px 0 #ffffff12, inset 0 8px 20px #00000024;
+  --ui-card-shadow: 0 30px 70px -32px #c084fc3d;
+}
+
+/* Trama de ojo compuesto: se usa como una luz que se revela, no como
+   fondo decorativo de toda la página. */
+@utility ommatidia-field {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--ui-ommatidia) 1px,
+    transparent 1.25px
+  );
+  background-size: 9px 9px;
 }
 
 @utility ultraviolet-image {
@@ -244,7 +304,7 @@
 }
 
 @utility focus-ring {
-  @apply outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  @apply outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
 }
 
 @layer base {

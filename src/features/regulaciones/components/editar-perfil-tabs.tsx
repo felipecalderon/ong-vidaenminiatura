@@ -50,12 +50,12 @@ import {
 import type {
   EstadoAprobacionProducto,
   EstadoRegulatorio,
+  PerfilPaisEdicion,
   PermisoSustrato,
 } from "../types";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 interface EditarPerfilTabsProps {
-  perfil: any; // Perfil completo traído de Prisma
+  perfil: PerfilPaisEdicion;
 }
 
 export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
@@ -499,7 +499,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
                     No hay autoridades registradas para este país.
                   </p>
                 ) : (
-                  perfil.autoridades?.map((auth: any) => (
+                  perfil.autoridades?.map((auth) => (
                     <div
                       key={auth.id}
                       className="flex items-center justify-between rounded-lg border border-outline-variant p-3"
@@ -550,7 +550,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {perfil.regulaciones_sustratos?.map((reg: any) => (
+                {perfil.regulaciones_sustratos?.map((reg) => (
                   <div
                     key={reg.id}
                     className="rounded-lg border border-outline-variant p-4 space-y-3"
@@ -561,7 +561,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
                           {reg.descripcion_original}
                         </div>
                         <div className="mt-1.5 flex flex-wrap gap-1">
-                          {reg.categorias_sustrato?.map((cat: any) => (
+                          {reg.categorias_sustrato?.map((cat) => (
                             <Badge
                               key={cat.tipo_sustrato.id}
                               variant="secondary"
@@ -625,7 +625,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {perfil.regulaciones_productos?.map((reg: any) => (
+                {perfil.regulaciones_productos?.map((reg) => (
                   <div
                     key={reg.id}
                     className="rounded-lg border border-outline-variant p-4 space-y-3"
@@ -636,7 +636,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
                           {reg.tipo_producto.nombre}
                         </div>
                         <div className="mt-1.5 flex flex-wrap gap-1">
-                          {reg.especies_destino?.map((esp: any) => (
+                          {reg.especies_destino?.map((esp) => (
                             <Badge
                               key={esp.especie_destino.id}
                               variant="outline"
@@ -721,7 +721,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {perfil.pasos_cumplimiento?.map((paso: any) => (
+                {perfil.pasos_cumplimiento?.map((paso) => (
                   <div
                     key={paso.id}
                     className="flex items-start justify-between rounded-lg border border-outline-variant p-3"
@@ -766,7 +766,7 @@ export function EditarPerfilTabs({ perfil }: EditarPerfilTabsProps) {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {perfil.empresas_referencia?.map((emp: any) => (
+                {perfil.empresas_referencia?.map((emp) => (
                   <div
                     key={emp.id}
                     className="flex items-start justify-between rounded-lg border border-outline-variant p-3"

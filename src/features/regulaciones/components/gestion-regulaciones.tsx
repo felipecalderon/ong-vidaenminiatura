@@ -7,6 +7,7 @@ import { MdOutlinePendingActions } from "react-icons/md";
 import { SlPencil } from "react-icons/sl";
 import { toast } from "sonner";
 import { AdminHeader } from "@/components/admin/admin-header";
+import { Bandera } from "@/components/compartido/bandera";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -29,7 +30,6 @@ import {
 import { actualizarEstadoPerfilAction } from "../actions/actualizar-estado-perfil-action";
 import type { EstadoRegulatorio } from "../types";
 import { CrearPaisDialog } from "./crear-pais-dialog";
-import { Bandera } from "@/components/compartido/bandera";
 
 export interface ItemPerfilGestion {
   id: string;

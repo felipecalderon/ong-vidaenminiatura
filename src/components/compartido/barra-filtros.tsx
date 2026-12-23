@@ -4,11 +4,8 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
+import { fieldControlClassName } from "@/components/ui/field-styles";
+import { Input } from "@/components/ui/input";
 
 interface CategoriaOption {
   id: string;
@@ -95,27 +92,27 @@ export function BarraFiltros({
   );
 
   return (
-    <div className="w-full bg-surface/60 backdrop-blur-md border border-outline-variant rounded-xl p-5 mb-10 shadow-xs transition-shadow duration-300 hover:shadow-sm">
+    <div className="mb-10 w-full rounded-[1.65rem_1.65rem_0.75rem_1.65rem] border border-ui-card-edge bg-ui-card p-4 shadow-[var(--ui-inset-shadow)] sm:p-5">
       <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
         <div className="flex-1 w-full flex flex-col sm:flex-row gap-3 items-center">
           {/* Search Input */}
-          <div className="flex-1 w-full relative">
-            <InputGroup className="w-full bg-background/50 border-outline-variant hover:border-outline focus-within:border-primary transition-[color,border-color,box-shadow] duration-200">
-              <InputGroupAddon align="inline-start">
-                <Search className="size-4 text-muted-foreground" />
-              </InputGroupAddon>
-              <InputGroupInput
-                type="text"
-                placeholder={placeholder}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-0 text-sm focus-visible:ring-0"
-              />
-            </InputGroup>
+          <div className="relative w-full flex-1">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-4 top-1/2 z-10 size-4 -translate-y-1/2 text-on-surface-variant"
+            />
+            <Input
+              type="text"
+              aria-label="Buscar"
+              placeholder={placeholder}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-11 pr-24"
+            />
             {isPending && (
-              <div className="absolute right-3 top-2.5 flex items-center gap-1.5">
-                <span className="size-1.5 bg-primary rounded-full animate-ping" />
-                <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">
+              <div className="pointer-events-none absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-1.5">
+                <span className="size-1.5 animate-ping rounded-full bg-primary" />
+                <span className="font-label text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
                   Buscando
                 </span>
               </div>
@@ -128,7 +125,7 @@ export function BarraFiltros({
               <select
                 value={searchParams.get("categoriaId") || ""}
                 onChange={handleCategoryChange}
-                className="flex h-9 w-full rounded-md border border-outline-variant bg-background/50 pl-9 pr-3 py-1 text-sm shadow-xs transition-[border-color,box-shadow] duration-200 outline-none hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary text-foreground cursor-pointer appearance-none"
+                className={`${fieldControlClassName} h-12 cursor-pointer appearance-none pl-10 pr-10 text-sm`}
               >
                 <option value="">Todas las categorías</option>
                 {categorias.map((cat) => (
@@ -137,10 +134,10 @@ export function BarraFiltros({
                   </option>
                 ))}
               </select>
-              <div className="absolute left-3 pointer-events-none text-muted-foreground">
-                <SlidersHorizontal className="size-3.5" />
+              <div className="pointer-events-none absolute left-4 text-on-surface-variant">
+                <SlidersHorizontal className="size-4" />
               </div>
-              <div className="absolute right-3 pointer-events-none text-muted-foreground">
+              <div className="pointer-events-none absolute right-4 text-on-surface-variant">
                 <svg
                   role="img"
                   aria-label="Filtro por categoría"
@@ -159,7 +156,7 @@ export function BarraFiltros({
           <Button
             variant="outline"
             onClick={handleClearFilters}
-            className="w-full md:w-auto h-9 gap-2 text-muted-foreground hover:text-foreground border-dashed border-outline-variant hover:border-outline transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200"
+            className="w-full gap-2 md:w-auto"
           >
             <X className="size-4" />
             Limpiar filtros

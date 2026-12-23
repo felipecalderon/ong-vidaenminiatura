@@ -1,4 +1,4 @@
-﻿import {
+import {
   BookOpen,
   FlaskConical,
   Gavel,
@@ -89,7 +89,7 @@ function AreasSection() {
   return (
     <section className="space-y-8">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-2 rounded-full border border-tertiary/20 bg-tertiary/5 px-3 py-1 text-xs font-label uppercase tracking-widest text-tertiary">
+        <div className="inline-flex items-center gap-2 rounded-full border border-tertiary/20 bg-tertiary/5 px-3 py-1 text-xs font-label uppercase tracking-widest text-tertiary-ink">
           <Sparkles className="h-3.5 w-3.5" />
           <span>¿En qué puedo aportar?</span>
         </div>

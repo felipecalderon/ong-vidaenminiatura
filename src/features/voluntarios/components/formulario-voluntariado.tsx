@@ -12,6 +12,11 @@ import {
 } from "lucide-react";
 import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import { postularVoluntarioAction } from "../actions/postular-voluntario";
 import {
   AREAS_VOLUNTARIADO,
@@ -22,6 +27,29 @@ interface DatosConfirmados {
   nombre: string;
   correo: string;
   areas_interes: string[];
+}
+
+const formLabelClassName =
+  "font-label text-[0.68rem] font-bold uppercase tracking-[0.16em] text-on-surface-variant";
+
+function PasoFormulario({
+  numero,
+  titulo,
+}: {
+  numero: string;
+  titulo: string;
+}) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <span className="grid size-7 shrink-0 place-items-center rounded-full border border-primary/30 bg-primary/10 font-label text-[0.62rem] font-bold tracking-widest text-primary">
+        {numero}
+      </span>
+      <h4 className="font-headline text-base font-bold tracking-[-0.01em] text-on-background">
+        {titulo}
+      </h4>
+      <span aria-hidden="true" className="h-px flex-1 bg-ui-card-edge" />
+    </div>
+  );
 }
 
 export const FormularioVoluntariado = () => {
@@ -158,17 +186,17 @@ export const FormularioVoluntariado = () => {
     return (
       <div
         ref={containerRef}
-        className="rounded-2xl border border-tertiary/30 bg-surface p-8 md:p-12 text-center space-y-6 animate-in fade-in zoom-in-95 duration-300 shadow-lg"
+        className="relative isolate space-y-6 overflow-hidden rounded-[1.9rem_1.9rem_0.8rem_1.9rem] border border-ui-card-edge bg-ui-card p-8 text-center shadow-[var(--ui-card-shadow)] md:p-12"
       >
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-tertiary/10 border border-tertiary/20 shadow-inner">
-          <Clock className="h-8 w-8 text-tertiary animate-pulse" />
+        <div className="mx-auto grid size-16 place-items-center rounded-[1.4rem_1.4rem_0.45rem_1.4rem] border border-tertiary-ink/30 bg-tertiary-ink/10 shadow-[var(--ui-inset-shadow)]">
+          <Clock className="h-8 w-8 text-tertiary-ink animate-pulse" />
         </div>
 
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-tertiary/10 border border-tertiary/20 px-3 py-1 text-xs font-label uppercase tracking-widest text-tertiary font-bold">
+          <Badge variant="outline" className="text-tertiary-ink">
             <Clock className="h-3 w-3" />
-            <span>Postulación Previa en Revisión</span>
-          </div>
+            Postulación previa en revisión
+          </Badge>
           <h3 className="text-2xl md:text-3xl font-headline font-bold text-on-background">
             Ya recibimos tu postulación
           </h3>
@@ -177,7 +205,7 @@ export const FormularioVoluntariado = () => {
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-surface-container/50 border border-outline-variant/40 max-w-md mx-auto text-xs text-on-surface-variant text-left space-y-1.5">
+        <div className="mx-auto max-w-md space-y-1.5 rounded-[1.1rem_1.1rem_0.45rem_1.1rem] border border-ui-field-edge/70 bg-ui-field p-4 text-left text-xs text-on-surface-variant shadow-[var(--ui-inset-shadow)]">
           <p className="font-semibold text-on-background">¿Qué puedes hacer?</p>
           <ul className="list-disc list-inside space-y-1">
             <li>
@@ -185,7 +213,7 @@ export const FormularioVoluntariado = () => {
             </li>
             <li>
               Si necesitas actualizar datos urgentes, escríbenos a{" "}
-              <span className="text-tertiary font-medium">
+              <span className="text-tertiary-ink font-medium">
                 hola@masinsectos.org
               </span>
               .
@@ -194,13 +222,15 @@ export const FormularioVoluntariado = () => {
         </div>
 
         <div className="pt-2">
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 text-xs font-label uppercase tracking-widest font-bold text-tertiary hover:underline cursor-pointer"
+            className="text-tertiary-ink"
           >
             ← Volver al formulario
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -213,22 +243,22 @@ export const FormularioVoluntariado = () => {
     return (
       <div
         ref={containerRef}
-        className="rounded-2xl border border-primary/30 bg-surface p-8 md:p-12 text-center space-y-6 animate-in fade-in zoom-in-95 duration-300 shadow-xl relative overflow-hidden"
+        className="relative isolate space-y-6 overflow-hidden rounded-[1.9rem_1.9rem_0.8rem_1.9rem] border border-ui-card-edge bg-ui-card p-8 text-center shadow-[var(--ui-card-shadow)] md:p-12"
       >
         <div
           aria-hidden
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-primary/10 blur-3xl"
         />
 
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/15 border border-primary/30 shadow-inner">
+        <div className="mx-auto grid size-16 place-items-center rounded-[1.4rem_1.4rem_0.45rem_1.4rem] border border-primary/30 bg-primary/10 shadow-[var(--ui-inset-shadow)]">
           <CheckCircle2 className="h-9 w-9 text-primary" />
         </div>
 
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 border border-primary/25 px-3 py-1 text-xs font-label uppercase tracking-widest text-primary font-bold">
+          <Badge variant="outline" className="text-primary">
             <Sparkles className="h-3 w-3" />
-            <span>Postulación Recibida con Éxito</span>
-          </div>
+            Postulación recibida con éxito
+          </Badge>
           <h3 className="text-2xl md:text-3xl font-headline font-bold text-on-background">
             ¡Gracias por sumarte, {nombre.split(" ")[0]}!
           </h3>
@@ -239,7 +269,7 @@ export const FormularioVoluntariado = () => {
         </div>
 
         {/* Resumen de la postulación */}
-        <div className="p-5 rounded-xl bg-surface-container/60 border border-outline-variant/50 max-w-lg mx-auto text-left space-y-3">
+        <div className="mx-auto max-w-lg space-y-3 rounded-[1.1rem_1.1rem_0.45rem_1.1rem] border border-ui-field-edge/70 bg-ui-field p-5 text-left shadow-[var(--ui-inset-shadow)]">
           <div className="flex items-center gap-2 text-xs font-label uppercase tracking-wider text-primary font-bold">
             <MailCheck className="h-4 w-4" />
             <span>Detalles del Registro</span>
@@ -280,7 +310,7 @@ export const FormularioVoluntariado = () => {
         </div>
 
         {/* Próximos Pasos */}
-        <div className="max-w-lg mx-auto text-left p-4 rounded-xl bg-surface-container/30 border border-outline-variant/30 space-y-2">
+        <div className="mx-auto max-w-lg space-y-2 rounded-[1.1rem_1.1rem_0.45rem_1.1rem] border border-ui-field-edge/70 bg-ui-field p-4 text-left shadow-[var(--ui-inset-shadow)]">
           <h4 className="text-xs font-label uppercase tracking-wider font-bold text-on-background">
             ¿Qué sucede ahora?
           </h4>
@@ -301,13 +331,14 @@ export const FormularioVoluntariado = () => {
         </div>
 
         <div className="pt-2">
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary/10 border border-primary/25 hover:bg-primary/20 text-primary px-6 py-2.5 text-xs font-label uppercase tracking-widest font-bold transition-colors cursor-pointer"
           >
             Enviar otra postulación
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -318,27 +349,36 @@ export const FormularioVoluntariado = () => {
     <div ref={containerRef} className="relative">
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-2xl border border-outline-variant/60 bg-surface p-6 md:p-10 backdrop-blur-sm shadow-md"
+        className="relative isolate space-y-7 overflow-hidden rounded-[1.9rem_1.9rem_0.8rem_1.9rem] border border-ui-card-edge bg-ui-card p-6 shadow-[var(--ui-card-shadow)] sm:p-8 md:p-10"
       >
-        <div className="border-b border-outline-variant/40 pb-4">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/15 text-primary">
-              <HeartHandshake className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="text-xl font-headline font-bold text-on-background">
-                Formulario de Postulación a Voluntariado
-              </h3>
-              <p className="text-xs text-on-surface-variant font-body">
-                Únete a nuestras brigadas de ciencia, el derecho, la educación y
-                el territorio.
-              </p>
-            </div>
+        <span
+          aria-hidden="true"
+          className="ommatidia-field pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_62%)]"
+        />
+
+        <div className="flex items-start gap-3 border-b border-ui-card-edge/80 pb-5">
+          <div className="grid size-11 shrink-0 place-items-center rounded-[1rem_1rem_0.35rem_1rem] border border-primary/25 bg-primary/10 text-primary shadow-[var(--ui-inset-shadow)]">
+            <HeartHandshake className="h-5 w-5" />
+          </div>
+          <div>
+            <span className="block font-label text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-primary">
+              Registro de voluntariado
+            </span>
+            <h3 className="mt-1.5 font-headline text-2xl font-black leading-tight tracking-[-0.025em] text-on-background">
+              Formulario de Postulación a Voluntariado
+            </h3>
+            <p className="mt-1 text-sm text-on-surface-variant">
+              Únete a nuestras brigadas de ciencia, el derecho, la educación y
+              el territorio.
+            </p>
           </div>
         </div>
 
         {errorEnvio && (
-          <div className="flex items-center gap-3 p-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400 text-sm animate-in fade-in duration-200">
+          <div
+            role="alert"
+            className="flex items-center gap-3 rounded-[1.1rem_1.1rem_0.45rem_1.1rem] border border-destructive/35 bg-destructive/10 p-4 text-sm text-destructive"
+          >
             <AlertCircle className="h-5 w-5 shrink-0" />
             <p className="font-medium">{errorEnvio}</p>
           </div>
@@ -346,195 +386,183 @@ export const FormularioVoluntariado = () => {
 
         <fieldset
           disabled={isPending}
-          className="space-y-6 disabled:opacity-70 transition-opacity"
+          className="space-y-8 transition-opacity disabled:opacity-70"
         >
-          {/* Datos Personales */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label
-                htmlFor="nombre"
-                className="text-xs font-label uppercase tracking-wider text-on-surface-variant font-medium"
-              >
-                Nombre Completo <span className="text-primary">*</span>
-              </label>
-              <input
-                id="nombre"
-                type="text"
-                required
-                value={formData.nombre}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, nombre: e.target.value }))
-                }
-                placeholder="Ej: Camila Soto Rivas"
-                className="w-full rounded-xl border border-outline-variant bg-surface-container/50 px-4 py-2.5 text-sm text-on-background placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
-              />
-            </div>
+          <div className="space-y-4">
+            <PasoFormulario numero="01" titulo="Datos de contacto" />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <label htmlFor="nombre" className={formLabelClassName}>
+                  Nombre completo <span className="text-primary">*</span>
+                </label>
+                <Input
+                  id="nombre"
+                  type="text"
+                  required
+                  value={formData.nombre}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, nombre: e.target.value }))
+                  }
+                  placeholder="Ej: Camila Soto Rivas"
+                />
+              </div>
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="correo"
-                className="text-xs font-label uppercase tracking-wider text-on-surface-variant font-medium"
-              >
-                Correo Electrónico <span className="text-primary">*</span>
-              </label>
-              <input
-                id="correo"
-                type="email"
-                required
-                value={formData.correo}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, correo: e.target.value }))
-                }
-                placeholder="ejemplo@correo.cl"
-                className="w-full rounded-xl border border-outline-variant bg-surface-container/50 px-4 py-2.5 text-sm text-on-background placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
-              />
-            </div>
+              <div className="space-y-2">
+                <label htmlFor="correo" className={formLabelClassName}>
+                  Correo electrónico <span className="text-primary">*</span>
+                </label>
+                <Input
+                  id="correo"
+                  type="email"
+                  required
+                  value={formData.correo}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, correo: e.target.value }))
+                  }
+                  placeholder="ejemplo@correo.cl"
+                />
+              </div>
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="telefono"
-                className="text-xs font-label uppercase tracking-wider text-on-surface-variant font-medium"
-              >
-                Teléfono / WhatsApp (Opcional)
-              </label>
-              <input
-                id="telefono"
-                type="tel"
-                value={formData.telefono || ""}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, telefono: e.target.value }))
-                }
-                placeholder="+56 9 1234 5678"
-                className="w-full rounded-xl border border-outline-variant bg-surface-container/50 px-4 py-2.5 text-sm text-on-background placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
-              />
-            </div>
+              <div className="space-y-2">
+                <label htmlFor="telefono" className={formLabelClassName}>
+                  Teléfono / WhatsApp (opcional)
+                </label>
+                <Input
+                  id="telefono"
+                  type="tel"
+                  value={formData.telefono || ""}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      telefono: e.target.value,
+                    }))
+                  }
+                  placeholder="+56 9 1234 5678"
+                />
+              </div>
 
-            <div className="space-y-1.5">
-              <label
-                htmlFor="ciudad"
-                className="text-xs font-label uppercase tracking-wider text-on-surface-variant font-medium"
-              >
-                Ciudad / Región
-              </label>
-              <input
-                id="ciudad"
-                type="text"
-                value={formData.ciudad || ""}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, ciudad: e.target.value }))
-                }
-                placeholder="Ej: Temuco, La Araucanía / Santiago / Valparaíso"
-                className="w-full rounded-xl border border-outline-variant bg-surface-container/50 px-4 py-2.5 text-sm text-on-background placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
-              />
+              <div className="space-y-2">
+                <label htmlFor="ciudad" className={formLabelClassName}>
+                  Ciudad / región
+                </label>
+                <Input
+                  id="ciudad"
+                  type="text"
+                  value={formData.ciudad || ""}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, ciudad: e.target.value }))
+                  }
+                  placeholder="Ej: Temuco, La Araucanía / Santiago / Valparaíso"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Profesión & Disponibilidad */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label
-                htmlFor="profesion"
-                className="text-xs font-label uppercase tracking-wider text-on-surface-variant font-medium"
-              >
-                Ocupación / Profesión / Área de estudio
+          <div className="space-y-4">
+            <PasoFormulario numero="02" titulo="Tu perfil y disponibilidad" />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <label htmlFor="profesion" className={formLabelClassName}>
+                  Ocupación / profesión / área de estudio
+                </label>
+                <Input
+                  id="profesion"
+                  type="text"
+                  value={formData.profesion_ocupacion || ""}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      profesion_ocupacion: e.target.value,
+                    }))
+                  }
+                  placeholder="Ej: Biología, Derecho, Estudiante, Diseño, etc."
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="disponibilidad" className={formLabelClassName}>
+                  Disponibilidad estimada
+                </label>
+                <Input
+                  id="disponibilidad"
+                  type="text"
+                  value={formData.disponibilidad || ""}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      disponibilidad: e.target.value,
+                    }))
+                  }
+                  placeholder="Ej: 2-4 hrs semanales, fines de semana, remoto"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <PasoFormulario numero="03" titulo="Cómo te sumarías" />
+
+            <div className="space-y-3">
+              <label htmlFor="areas" className={`${formLabelClassName} block`}>
+                Áreas en las que te gustaría participar{" "}
+                <span className="text-primary">*</span>
               </label>
-              <input
-                id="profesion"
-                type="text"
-                value={formData.profesion_ocupacion || ""}
+              <div className="flex flex-wrap gap-2">
+                {AREAS_VOLUNTARIADO.map((area) => {
+                  const isSelected = formData.areas_interes.includes(area);
+                  return (
+                    <button
+                      key={area}
+                      type="button"
+                      onClick={() => handleToggleArea(area)}
+                      aria-pressed={isSelected}
+                      className={cn(
+                        "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-label text-[0.68rem] font-bold uppercase tracking-[0.14em] transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none",
+                        isSelected
+                          ? "border-primary bg-primary text-on-primary shadow-[0_6px_16px_-10px_var(--primary)]"
+                          : "border-ui-field-edge bg-ui-field text-on-surface-variant hover:border-ui-field-edge-hover hover:bg-ui-field-hover hover:text-foreground",
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="font-headline text-base leading-none"
+                      >
+                        {isSelected ? "✓" : "+"}
+                      </span>
+                      {area}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label htmlFor="motivacion" className={formLabelClassName}>
+                ¿Por qué te gustaría ser voluntario en Fundación + Insectos?{" "}
+                <span className="text-primary">*</span>
+              </label>
+              <Textarea
+                id="motivacion"
+                required
+                rows={3}
+                value={formData.motivacion}
                 onChange={(e) =>
                   setFormData((prev) => ({
                     ...prev,
-                    profesion_ocupacion: e.target.value,
+                    motivacion: e.target.value,
                   }))
                 }
-                placeholder="Ej: Biología, Derecho, Estudiante, Diseño, etc."
-                className="w-full rounded-xl border border-outline-variant bg-surface-container/50 px-4 py-2.5 text-sm text-on-background placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor="disponibilidad"
-                className="text-xs font-label uppercase tracking-wider text-on-surface-variant font-medium"
-              >
-                Disponibilidad estimada
-              </label>
-              <input
-                id="disponibilidad"
-                type="text"
-                value={formData.disponibilidad || ""}
-                onChange={(e) =>
-                  setFormData((prev) => ({
-                    ...prev,
-                    disponibilidad: e.target.value,
-                  }))
-                }
-                placeholder="Ej: 2-4 hrs semanales, Fines de semana, Remoto"
-                className="w-full rounded-xl border border-outline-variant bg-surface-container/50 px-4 py-2.5 text-sm text-on-background placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
+                placeholder="Cuéntanos tus intereses, experiencias previas o cómo te gustaría aportar a la protección de los invertebrados..."
               />
             </div>
           </div>
 
-          {/* Áreas de Interés */}
-          <div className="space-y-2.5">
-            <label
-              htmlFor="areas"
-              className="text-xs font-label uppercase tracking-wider text-on-surface-variant font-medium block"
-            >
-              Áreas en las que te gustaría participar{" "}
-              <span className="text-primary">*</span>
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {AREAS_VOLUNTARIADO.map((area) => {
-                const isSelected = formData.areas_interes.includes(area);
-                return (
-                  <button
-                    key={area}
-                    type="button"
-                    onClick={() => handleToggleArea(area)}
-                    className={`text-xs px-3.5 py-2 rounded-xl border font-label font-medium transition-all duration-200 cursor-pointer ${
-                      isSelected
-                        ? "bg-primary text-on-primary border-primary shadow-sm"
-                        : "bg-surface-container/50 text-on-surface-variant border-outline-variant hover:border-primary/40 hover:text-on-background"
-                    }`}
-                  >
-                    {isSelected ? "✓ " : "+ "}
-                    {area}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Motivación */}
-          <div className="space-y-1.5">
-            <label
-              htmlFor="motivacion"
-              className="text-xs font-label uppercase tracking-wider text-on-surface-variant font-medium"
-            >
-              ¿Por qué te gustaría ser voluntario en Fundación + Insectos?{" "}
-              <span className="text-primary">*</span>
-            </label>
-            <textarea
-              id="motivacion"
-              required
-              rows={3}
-              value={formData.motivacion}
-              onChange={(e) =>
-                setFormData((prev) => ({ ...prev, motivacion: e.target.value }))
-              }
-              placeholder="Cuéntanos tus intereses, experiencias previas o cómo te gustaría aportar a la protección de los invertebrados..."
-              className="w-full rounded-xl border border-outline-variant bg-surface-container/50 px-4 py-2.5 text-sm text-on-background placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors resize-y"
-            />
-          </div>
-
-          {/* Botón de Envío */}
-          <div className="pt-2 flex justify-end">
-            <button
+          <div className="flex justify-end pt-2">
+            <Button
               type="submit"
+              size="lg"
               disabled={isPending}
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-on-primary px-8 py-3.5 font-label uppercase tracking-widest text-xs font-bold hover:bg-primary-fixed-dim transition-[background-color,transform] duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full font-label text-xs uppercase tracking-[0.18em] sm:w-auto"
             >
               {isPending ? (
                 <>
@@ -543,11 +571,11 @@ export const FormularioVoluntariado = () => {
                 </>
               ) : (
                 <>
-                  <span>Enviar Postulación</span>
-                  <Send className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  <span>Enviar postulación</span>
+                  <Send className="h-3.5 w-3.5" />
                 </>
               )}
-            </button>
+            </Button>
           </div>
         </fieldset>
       </form>

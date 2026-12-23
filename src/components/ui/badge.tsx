@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex pointer-events-none items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden",
+  "pointer-events-none inline-flex w-fit shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[0.6rem_0.6rem_0.25rem_0.6rem] border px-2.5 py-1 font-label text-[0.68rem] font-bold uppercase tracking-[0.14em] transition-[color,border-color,background-color] duration-200 before:inline-block before:size-1.5 before:shrink-0 before:rounded-full before:bg-current before:opacity-75 before:content-[''] [&>svg]:pointer-events-none [&>svg]:size-3 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-primary text-on-primary [a&]:hover:bg-primary/90",
+          "border-primary/30 bg-primary/10 text-primary [a&]:hover:bg-primary/15",
         secondary:
-          "border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
+          "border-outline-variant bg-surface-container text-on-surface-variant [a&]:hover:bg-surface-container-high",
         destructive:
-          "border-transparent bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "border-destructive/30 bg-destructive/10 text-destructive [a&]:hover:bg-destructive/15 focus-visible:ring-destructive/20",
         outline:
-          "text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+          "border-ui-field-edge bg-background/75 text-foreground [a&]:hover:bg-ui-field-hover",
       },
     },
     defaultVariants: {

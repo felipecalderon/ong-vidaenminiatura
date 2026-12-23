@@ -2,9 +2,9 @@ import Link from "next/link";
 import {
   estadosProducto,
   estadosTerritoriales,
-  permisosMaterial,
   type OpcionAtlas,
   type OpcionesAtlas,
+  permisosMaterial,
 } from "../lib/filtros-atlas";
 import type { FiltrosRegulacion } from "../types";
 

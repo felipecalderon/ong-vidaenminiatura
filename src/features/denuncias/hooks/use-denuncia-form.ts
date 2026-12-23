@@ -58,12 +58,15 @@ const INITIAL_STATE: DenunciaFormState = {
   denunciante_telefono: "",
 };
 
-function clasificarArchivo(file: File): {
-  valido: boolean;
-  tipo?: TipoEvidenciaDenunciaValue;
-  resourceType?: "image" | "video" | "raw";
-  error?: string;
-} {
+type ClasificacionArchivo =
+  | {
+      valido: true;
+      tipo: TipoEvidenciaDenunciaValue;
+      resourceType: "image" | "video" | "raw";
+    }
+  | { valido: false; error: string };
+
+function clasificarArchivo(file: File): ClasificacionArchivo {
   if (
     FORMATOS_IMAGEN_PERMITIDOS.includes(
       file.type as (typeof FORMATOS_IMAGEN_PERMITIDOS)[number],
@@ -243,12 +246,8 @@ export function useDenunciaForm() {
 
       for (const file of lote) {
         const clasificacion = clasificarArchivo(file);
-        if (
-          !clasificacion.valido ||
-          !clasificacion.tipo ||
-          !clasificacion.resourceType
-        ) {
-          toast.error(clasificacion.error ?? "Archivo no permitido.");
+        if (!clasificacion.valido) {
+          toast.error(clasificacion.error);
           continue;
         }
 
@@ -263,7 +262,7 @@ export function useDenunciaForm() {
           {
             id: itemId,
             nombre: file.name,
-            tipo: clasificacion.tipo!,
+            tipo: clasificacion.tipo,
             bytes: file.size,
             estado:
               clasificacion.tipo === "IMAGEN" ? "optimizando" : "subiendo",
@@ -461,9 +460,9 @@ export function useDenunciaForm() {
       return;
     }
 
-    const evidenciasListas = evidencias
-      .filter((ev) => ev.estado === "listo" && ev.uploaded)
-      .map((ev) => ev.uploaded!);
+    const evidenciasListas = evidencias.flatMap((ev) =>
+      ev.estado === "listo" && ev.uploaded ? [ev.uploaded] : [],
+    );
 
     const payload = {
       tipos_invertebrado: form.tipos_invertebrado,

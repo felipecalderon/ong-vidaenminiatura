@@ -1,15 +1,19 @@
 import { MapPin } from "lucide-react";
 import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
 
 export const HeroSection = () => {
   return (
     <section className="relative overflow-hidden">
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 md:pb-28 md:pt-24">
         {/* Eyebrow */}
-        <div className="mb-8 inline-flex animate-[fadeIn_0.6s_ease-out] items-center gap-2 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-[0.68rem] uppercase tracking-[0.18em] text-primary">
+        <Badge
+          variant="outline"
+          className="mb-8 animate-[fadeIn_0.6s_ease-out] bg-background/70 text-primary backdrop-blur-sm"
+        >
           <MapPin className="h-3 w-3" />
           Temuco, Chile · Fundada en septiembre, 2026
-        </div>
+        </Badge>
 
         <div className="grid items-end gap-12 md:grid-cols-[1.3fr_0.7fr] md:gap-20">
           <div className="animate-[fadeIn_0.8s_ease-out]">

@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Bandera } from "@/components/compartido/bandera";
 import {
   enlaceAtlas,
   enlaceFichaAtlas,
@@ -10,8 +11,6 @@ import {
 } from "../lib/filtros-atlas";
 import type { FichaPublica } from "../repositories/atlas-publico";
 import type { FiltrosRegulacion } from "../types";
-import { toCountryCode } from "@/lib/utils";
-import { Bandera } from "@/components/compartido/bandera";
 
 const secciones = [
   ["resumen", "Lo esencial"],

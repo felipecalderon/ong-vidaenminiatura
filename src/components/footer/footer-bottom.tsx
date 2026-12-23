@@ -29,8 +29,9 @@ export function FooterBottom() {
         </Link>
       </div>
       <p className="text-xs text-on-surface-variant flex items-center justify-center gap-1 font-body">
-        Hecho con <Heart className="h-3 w-3 text-tertiary fill-tertiary mx-1" />{" "}
-        para los insectos
+        Hecho con{" "}
+        <Heart className="h-3 w-3 text-tertiary-ink fill-tertiary mx-1" /> para
+        los insectos
       </p>
     </div>
   );

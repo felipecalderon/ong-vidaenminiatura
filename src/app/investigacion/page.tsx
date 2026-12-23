@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Paginacion } from "@/components/compartido/paginacion";
 import { Botones } from "@/components/compartido/seccion-botones";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { obtenerCategoriasActivas } from "@/features/categorias/queries/obtener-categorias-activas";
 import { NoticiaCard } from "@/features/noticias/components/noticia-card";
 import { obtenerListaNoticiasPublicadas } from "@/features/noticias/queries/obtener-lista-noticias-publicadas";
@@ -62,13 +64,11 @@ export default async function InvestigacionPage({
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="space-y-4 mb-12">
-        <div className="inline-flex items-center gap-2 bg-primary text-on-primary px-4 py-2 border border-outline-variant">
+        <Badge variant="outline" className="text-primary">
           <FlaskConical className="h-4 w-4" />
-          <span className="font-label text-xs uppercase tracking-widest">
-            Investigación y Difusión Científica
-          </span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold">
+          Investigación y Difusión Científica
+        </Badge>
+        <h1 className="text-balance font-headline text-4xl font-black tracking-[-0.03em] md:text-5xl">
           Ciencia para entender y proteger lo pequeño
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl">
@@ -85,10 +85,10 @@ export default async function InvestigacionPage({
             key={filtro.label}
             href={filtro.href}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-label uppercase tracking-widest transition-colors",
+              "inline-flex min-h-11 items-center rounded-full border px-4 py-2 font-label text-[0.68rem] font-bold uppercase tracking-[0.14em] transition-colors",
               tipoActivo === filtro.tipo
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface",
+                ? "border-primary bg-primary text-on-primary"
+                : "border-ui-field-edge bg-ui-field text-on-surface-variant hover:border-ui-field-edge-hover hover:bg-ui-field-hover hover:text-foreground",
             )}
           >
             {filtro.label}
@@ -97,7 +97,7 @@ export default async function InvestigacionPage({
       </div>
 
       {publicaciones.length === 0 ? (
-        <div className="p-12 text-center border border-outline-variant bg-card mb-16">
+        <div className="mb-16 rounded-[1.65rem_1.65rem_0.75rem_1.65rem] border border-ui-card-edge bg-ui-card p-12 text-center">
           <Microscope className="mx-auto h-10 w-10 text-primary mb-4" />
           <p className="text-xl font-semibold">
             Aún no hay publicaciones con los filtros aplicados.
@@ -106,13 +106,12 @@ export default async function InvestigacionPage({
             Pronto compartiremos estudios, publicaciones y actividades
             formativas de la fundación.
           </p>
-          <Link
-            href="/noticias"
-            className="inline-flex items-center gap-2 mt-6 rounded-lg border border-outline-variant px-5 py-3 font-label text-xs font-bold uppercase tracking-widest text-on-background transition-colors hover:bg-surface-container-high"
-          >
-            Ver artículos en Noticias
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <Button asChild variant="outline" className="mt-6">
+            <Link href="/noticias">
+              Ver artículos en Noticias
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
         </div>
       ) : (
         <>
@@ -142,13 +141,14 @@ export default async function InvestigacionPage({
               </p>
             </div>
             {categoriaInvestigacion && (
-              <Link
-                href={`/noticias?categoriaId=${categoriaInvestigacion.id}`}
-                className="flex items-center justify-center gap-2 rounded-lg border border-outline-variant px-4 py-2.5 font-label text-xs font-bold uppercase tracking-widest text-on-background transition-colors hover:bg-surface-container-high"
-              >
-                Ver todo
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <Button asChild variant="outline" size="sm">
+                <Link
+                  href={`/noticias?categoriaId=${categoriaInvestigacion.id}`}
+                >
+                  Ver todo
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
             )}
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

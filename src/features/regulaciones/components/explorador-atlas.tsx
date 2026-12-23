@@ -1,10 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Bandera } from "@/components/compartido/bandera";
 import { enlaceFichaAtlas, estadosTerritoriales } from "../lib/filtros-atlas";
 import type { consultarAtlas } from "../queries/consultar-atlas";
 import type { FiltrosRegulacion } from "../types";
 import { FiltrosAtlas } from "./filtros-atlas";
-import { Bandera } from "@/components/compartido/bandera";
 
 const recorrido = [
   ["Cada País", "Su propio marco regulatorio"],

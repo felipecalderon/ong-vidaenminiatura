@@ -1,12 +1,12 @@
-import { ArrowRight, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { BotonCompartirFacebook } from "@/components/compartido/boton-compartir-facebook";
+import { MedidorFirmas } from "@/components/compartido/medidor-firmas";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { SignPetitionForm } from "@/features/firmas/components/sign-petition-form";
 import { correoYaFirmoPeticion } from "@/features/firmas/repositories/usuario-ya-firmo-peticion";
 import { BotonEnviarRevisionPeticion } from "@/features/peticiones/components/boton-enviar-revision-peticion";
@@ -118,7 +118,6 @@ export default async function PeticionDetailPage({
     usuario?.acceso.puedeGestionarContenidoPropio === true;
 
   const metaFirmas = peticion.meta_firmas ?? 1000;
-  const progress = Math.min((peticion.cantidad_firmas / metaFirmas) * 100, 100);
 
   return (
     <div className="container mx-auto max-w-6xl px-4 py-12">
@@ -128,7 +127,7 @@ export default async function PeticionDetailPage({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <Badge
-                className="border border-outline-variant font-bold"
+                className="bg-background/85 text-primary"
                 style={{
                   borderColor: peticion.categoria.color ?? undefined,
                 }}
@@ -160,15 +159,17 @@ export default async function PeticionDetailPage({
           )}
 
           {peticion.imagen && (
-            <div className="relative aspect-video border border-outline-variant overflow-hidden dark:">
-              <Image
-                src={peticion.imagen}
-                alt={peticion.titulo}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-                className="object-cover"
-                priority
-              />
+            <div className="relative aspect-video overflow-hidden rounded-[1.65rem_1.65rem_0.75rem_1.65rem] border border-ui-card-edge bg-ui-card p-2 shadow-[var(--ui-inset-shadow)]">
+              <div className="relative h-full w-full overflow-hidden rounded-[1.15rem_1.15rem_0.45rem_1.15rem]">
+                <Image
+                  src={peticion.imagen}
+                  alt={peticion.titulo}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
+                  className="ultraviolet-image object-cover"
+                  priority
+                />
+              </div>
             </div>
           )}
           <BotonCompartirFacebook slug={slug} tipo="peticion" asChild>
@@ -184,37 +185,19 @@ export default async function PeticionDetailPage({
 
         {/* Sidebar Info & Signature Form */}
         <div className="space-y-6 lg:sticky lg:top-24">
-          <div className="p-6 border border-outline-variant bg-card space-y-4 dark:">
-            <h2 className="text-2xl font-bold">Estado de firmas</h2>
-
-            <div className="flex items-center justify-between text-lg font-semibold">
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
-                <span>
-                  {peticion.cantidad_firmas.toLocaleString()} firmantes
-                </span>
-              </div>
-              <span className="text-muted-foreground">
-                Meta: {metaFirmas.toLocaleString()}
-              </span>
-            </div>
-
-            <Progress
-              value={progress}
-              className="h-4 border border-outline-variant"
+          <div className="relative isolate overflow-hidden rounded-[1.65rem_1.65rem_0.75rem_1.65rem] border border-ui-card-edge bg-ui-card p-6 shadow-[var(--ui-inset-shadow)]">
+            <span
+              aria-hidden="true"
+              className="ommatidia-field pointer-events-none absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_62%)]"
             />
-
-            <div className="flex justify-between items-center text-sm font-bold text-primary">
-              <span>{Math.round(progress)}% completado</span>
-              <span>
-                Faltan{" "}
-                {(metaFirmas - peticion.cantidad_firmas > 0
-                  ? metaFirmas - peticion.cantidad_firmas
-                  : 0
-                ).toLocaleString()}{" "}
-                firmas
-              </span>
-            </div>
+            <h2 className="mb-5 font-headline text-2xl font-black tracking-[-0.03em]">
+              Estado de firmas
+            </h2>
+            <MedidorFirmas
+              cantidad={peticion.cantidad_firmas}
+              meta={metaFirmas}
+              mostrarFaltan
+            />
           </div>
 
           {peticion.estado === EstadoPeticion.PUBLICADA && (

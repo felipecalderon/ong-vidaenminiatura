@@ -1,8 +1,8 @@
 import {
   estadosProducto,
-  permisosMaterial,
   type OpcionAtlas,
   type OpcionesAtlas,
+  permisosMaterial,
 } from "../lib/filtros-atlas";
 import type { PerfilExplorador } from "../repositories/atlas-publico";
 import type { FiltrosRegulacion } from "../types";

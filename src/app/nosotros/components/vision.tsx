@@ -7,11 +7,11 @@ export const VisionSection = () => {
       <div className="relative rounded-2xl border border-outline-variant/60 bg-surface p-8 md:p-10 backdrop-blur-sm">
         <div className="flex items-center gap-4 mb-6">
           <div className="shrink-0 flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-tertiary/10 to-tertiary/5 border border-tertiary/15">
-            <Sparkles className="h-6 w-6 text-tertiary" />
+            <Sparkles className="h-6 w-6 text-tertiary-ink" />
           </div>
           <div className="h-px flex-1 bg-linear-to-r from-tertiary/20 to-transparent" />
         </div>
-        <h2 className="text-xs font-label uppercase tracking-[0.15em] text-tertiary mb-2">
+        <h2 className="text-xs font-label uppercase tracking-[0.15em] text-tertiary-ink mb-2">
           Nuestra Visión
         </h2>
         <p className="text-2xl md:text-3xl font-headline font-black tracking-tighter text-on-background leading-[1.1] mb-4">
